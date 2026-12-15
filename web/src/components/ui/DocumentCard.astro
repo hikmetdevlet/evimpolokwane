@@ -10,10 +10,10 @@ const { doc } = Astro.props;
 ---
 
 <li
-  class="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-[0_6px_20px_rgba(32,32,51,0.06)] sm:flex-row sm:items-center sm:justify-between"
+  class="flex flex-col gap-4 rounded-2xl bg-white p-6 border border-line sm:flex-row sm:items-center sm:justify-between"
 >
   <div class="flex gap-4">
-    <span aria-hidden="true" class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-sage text-green-dark">
+    <span aria-hidden="true" class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-mist text-green-dark">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
         <path d="M14 3v5h5M9 13h6M9 17h6"></path>
@@ -32,7 +32,7 @@ const { doc } = Astro.props;
         Download<span class="sr-only"> {doc.title} (PDF)</span>
       </Button>
     ) : (
-      <span class="inline-flex min-h-11 items-center rounded-full bg-sage px-5 text-sm font-bold text-green-dark">
+      <span class="inline-flex min-h-11 items-center rounded-full bg-mist px-5 text-sm font-bold text-green-dark">
         Coming soon
       </span>
     )

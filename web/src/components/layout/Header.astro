@@ -8,7 +8,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
 
-<header class="bg-white shadow-[0_4px_16px_rgba(32,32,51,0.06)]">
+<header class="bg-white border-b border-line">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
     <a href="/" aria-label="Evim Preschool – home">
       <Image
@@ -55,14 +55,14 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     </div>
   </div>
 
-  <div id="mobile-menu" class="hidden border-t border-sage lg:hidden">
+  <div id="mobile-menu" class="hidden border-t border-mist lg:hidden">
     <nav aria-label="Mobile" class="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-4">
       {
         nav.map((item) => (
           <a
             href={item.href}
             aria-current={isActive(item.href) ? 'page' : undefined}
-            class="rounded-lg px-3 py-3 font-medium text-navy hover:bg-sage"
+            class="rounded-lg px-3 py-3 font-medium text-navy hover:bg-mist"
           >
             {item.label}
           </a>
