@@ -10,6 +10,8 @@ export const site = {
   hours: '[Opening hours – to be supplied]',
   whatsapp: '27647549293', // örn. '27XXXXXXXXX'; boşsa WhatsApp bağlantısı gizlenir
   announcement: '[Announcement – to be confirmed by the school]',
+    formEnabled: false, // Adım F'de (form uç noktası) true yapılacak
+  ageGroups: ['[Age group 1 – to be confirmed]', '[Age group 2 – to be confirmed]'],
 };
 
 export const nav = [
@@ -20,3 +22,5 @@ export const nav = [
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ];
+
+

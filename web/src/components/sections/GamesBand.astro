@@ -1,0 +1,29 @@
+---
+const cards = [
+  'bg-green text-white',
+  'bg-logo-red text-white',
+  'bg-logo-teal text-navy',
+  'bg-sun text-navy',
+];
+---
+
+<section class="mx-auto max-w-6xl px-6 pt-20">
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    <div class="max-w-2xl">
+      <p class="text-sm font-bold uppercase tracking-[0.12em] text-logo-red">TÜZDER Educational Games</p>
+      <h2 class="mt-3 text-4xl leading-[1.1] sm:text-5xl">Learning Through Play, Growing Through Discovery.</h2>
+    </div>
+    <a href="/tuzder-games" class="font-bold text-green hover:underline">Explore our games →</a>
+  </div>
+
+  <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      cards.map((style) => (
+        <li class:list={['flex min-h-52 flex-col justify-between rounded-3xl p-8', style]}>
+          <p class="font-serif text-3xl">[Activity name]</p>
+          <p class="text-[15px] leading-normal">[Learning objective – to be confirmed by the school]</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

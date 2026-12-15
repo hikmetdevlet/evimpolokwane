@@ -1,0 +1,24 @@
+---
+import Button from '../ui/Button.astro';
+import PhotoSlot from '../ui/PhotoSlot.astro';
+---
+
+<section class="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-20 pt-12 md:grid-cols-2">
+  <div>
+    <p class="text-sm font-bold uppercase tracking-[0.12em] text-logo-red">Evim Preschool · Polokwane</p>
+    <h1 class="mt-4 text-5xl leading-[1.05] lg:text-6xl">Growing Little Hearts with Strong Values.</h1>
+    <p class="mt-5 max-w-xl text-lg leading-relaxed">
+      [Short introduction to Evim Preschool – to be supplied by the school.] A warm, professional early learning
+      environment where every child is known and encouraged.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <Button href="/admissions">Enrol Now</Button>
+      <Button href="/contact" variant="outline">Book a School Visit</Button>
+    </div>
+  </div>
+
+  <PhotoSlot
+    label="Hero photo – authentic classroom moment"
+    class="aspect-[4/5] w-full rounded-[28px] rounded-tl-[200px] shadow-[0_16px_40px_rgba(32,32,51,0.10)]"
+  />
+</section>

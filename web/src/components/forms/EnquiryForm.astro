@@ -1,0 +1,114 @@
+---
+import { site } from '../../data/site';
+
+const field =
+  'mt-1.5 w-full rounded-xl border-2 border-[#8D938A] bg-white px-4 py-3 text-base text-ink focus:border-green';
+const label = 'block text-[15px] font-medium text-navy';
+const btn = 'inline-flex min-h-11 items-center justify-center rounded-full px-6 py-3 text-[15px] font-bold transition-colors';
+---
+
+<form id="enquiry-form" method="post" action="/api/enquiry" class="relative space-y-5">
+  <p class="text-sm text-muted">Fields marked * are required.</p>
+
+  <div>
+    <label for="name" class={label}>Parent / guardian name <span class="text-logo-red" aria-hidden="true">*</span></label>
+    <input id="name" name="name" type="text" required autocomplete="name" class={field} />
+  </div>
+
+  <div>
+    <label for="phone" class={label}>Phone / WhatsApp number <span class="text-logo-red" aria-hidden="true">*</span></label>
+    <input id="phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" class={field} />
+  </div>
+
+  <div>
+    <label for="email" class={label}>Email <span class="text-logo-red" aria-hidden="true">*</span></label>
+    <input id="email" name="email" type="email" required autocomplete="email" class={field} />
+  </div>
+
+  <div>
+    <label for="age-group" class={label}>Child's age group</label>
+    <select id="age-group" name="ageGroup" class={field}>
+      <option value="">Not sure yet</option>
+      {site.ageGroups.map((group) => <option value={group}>{group}</option>)}
+    </select>
+  </div>
+
+  <div>
+    <label for="start" class={label}>Preferred starting month <span class="font-normal text-muted">(optional)</span></label>
+    <input id="start" name="start" type="month" class={field} />
+  </div>
+
+  <div>
+    <label for="message" class={label}>Message <span class="font-normal text-muted">(optional)</span></label>
+    <textarea id="message" name="message" rows="4" class={field}></textarea>
+  </div>
+
+  <!-- Spam tuzağı: insanlar görmez, botlar doldurur -->
+  <div class="absolute -left-[9999px]" aria-hidden="true">
+    <label for="website">Leave this field empty</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="flex items-start gap-3">
+    <input id="consent" name="consent" type="checkbox" required class="mt-1 size-5 shrink-0 accent-green" />
+    <label for="consent" class="text-sm leading-relaxed">
+      I have read the <a href="/privacy-policy" class="font-bold text-green underline">Privacy Policy</a> and agree that
+      Evim Preschool may contact me about this enquiry.
+    </label>
+  </div>
+
+  <p class="text-sm text-muted">
+    We only ask for what we need to reply. Please do not include ID numbers or medical details here.
+  </p>
+
+  <p id="form-status" role="status" aria-live="polite" class="text-sm font-medium"></p>
+
+  <div class="flex flex-col gap-3 sm:flex-row">
+    {
+      site.formEnabled && (
+        <button type="submit" class={`${btn} bg-green text-white hover:bg-green-dark`}>Send enquiry</button>
+      )
+    }
+    {
+      site.whatsapp && (
+        <button
+          id="wa-button"
+          type="button"
+          data-number={site.whatsapp}
+          class={`${btn} border-2 border-green text-green-dark hover:bg-green hover:text-white`}
+        >
+          Chat on WhatsApp
+        </button>
+      )
+    }
+  </div>
+
+  {
+    !site.formEnabled && !site.whatsapp && (
+      <p class="rounded-xl bg-sage p-4 text-sm">Online enquiries are coming soon. Please contact us: {site.phone}</p>
+    )
+  }
+</form>
+
+<script>
+  const form = document.getElementById('enquiry-form') as HTMLFormElement | null;
+  const waButton = document.getElementById('wa-button') as HTMLButtonElement | null;
+
+  if (form && waButton) {
+    waButton.addEventListener('click', () => {
+      const data = new FormData(form);
+      const value = (key: string) => String(data.get(key) ?? '').trim();
+
+      const lines = ['Hello Evim Preschool, I would like to enquire about enrolment.'];
+      if (value('name')) lines.push(`Name: ${value('name')}`);
+      if (value('phone')) lines.push(`Phone: ${value('phone')}`);
+      if (value('email')) lines.push(`Email: ${value('email')}`);
+      if (value('ageGroup')) lines.push(`Child's age group: ${value('ageGroup')}`);
+      if (value('start')) lines.push(`Preferred start: ${value('start')}`);
+      if (value('message')) lines.push(`Message: ${value('message')}`);
+
+      const url = `https://wa.me/${waButton.dataset.number}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+</script>

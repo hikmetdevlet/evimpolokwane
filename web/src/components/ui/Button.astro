@@ -3,9 +3,10 @@ interface Props {
   href: string;
   variant?: 'primary' | 'outline' | 'light' | 'outline-light';
   class?: string;
+  download?: boolean;
 }
 
-const { href, variant = 'primary', class: className } = Astro.props;
+const { href, variant = 'primary', class: className, download = false } = Astro.props;
 
 const base =
   'inline-flex min-h-11 items-center justify-center rounded-full px-6 py-3 text-[15px] font-bold transition-colors';
@@ -18,4 +19,4 @@ const variants = {
 };
 ---
 
-<a href={href} class:list={[base, variants[variant], className]}><slot /></a>
+<a href={href} download={download} class:list={[base, variants[variant], className]}><slot /></a>

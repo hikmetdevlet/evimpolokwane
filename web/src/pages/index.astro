@@ -1,21 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Button from '../components/ui/Button.astro';
+import Hero from '../components/sections/Hero.astro';
+import WhyChoose from '../components/sections/WhyChoose.astro';
+import GamesBand from '../components/sections/GamesBand.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
 ---
 
 <BaseLayout
   title="Evim Preschool"
-  description="Evim Preschool, Polokwane: a warm, values-based early learning environment. Our new website is on its way."
+  description="Evim Preschool in Polokwane: a values-based early learning environment with healthy meals, educational games, safe play spaces and caring educators."
 >
-  <section class="mx-auto flex max-w-3xl flex-col items-center gap-6 px-6 py-24 text-center">
-    <p class="text-sm font-bold uppercase tracking-[0.12em] text-coral">Evim Preschool · Polokwane</p>
-    <h1 class="text-5xl leading-[1.05] sm:text-6xl">Growing Little Hearts with Strong Values.</h1>
-    <p class="max-w-xl text-lg leading-relaxed">
-      [Short introduction to Evim Preschool – to be supplied by the school.] Our new website is on its way.
-    </p>
-    <div class="mt-2 flex flex-wrap justify-center gap-4">
-      <Button href="/admissions">Enrol Now</Button>
-      <Button href="/contact" variant="outline">Book a School Visit</Button>
-    </div>
-  </section>
+  <Hero />
+  <WhyChoose />
+  <GamesBand />
+  <CtaBand />
 </BaseLayout>
