@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Split from '../components/sections/Split.astro';
+import InfoGrid from '../components/sections/InfoGrid.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+
+const ageGroups = [1, 2, 3].map(() => ({
+  title: '[Age group – to be confirmed]',
+  text: '[Description, hours and fees – to be supplied by the school]',
+}));
+---
+
+<BaseLayout
+  title="Programs"
+  description="Programs for every age at Evim Preschool in Polokwane, including TÜZDER educational games and extra activities."
+>
+  <PageHeader
+    eyebrow="Our programs"
+    title="Programs for every little learner."
+    lead="[Short introduction to the programs – to be supplied.]"
+  />
+
+  <InfoGrid id="age-groups" heading="Age groups" items={ageGroups} />
+
+  <Split id="day" heading="A day at Evim" photo="Photo – a moment from the day (parental consent required)">
+    <p>[Describe the daily rhythm – to be supplied by the school.]</p>
+  </Split>
+
+  <Split id="tuzder" heading="Learning Through Play, Growing Through Discovery." photo="Photo – educational games" reverse>
+    <p>TÜZDER educational games are part of our programme.</p>
+    <p>[Describe the activities and learning objectives – to be confirmed by the school.]</p>
+  </Split>
+
+  <Split heading="Extra activities" photo="Photo – extra activity">
+    <p>Gastronomy and farming activities are offered in addition to the regular programme.</p>
+    <p><a href="/meals#extras" class="font-bold text-green hover:underline">Learn more →</a></p>
+  </Split>
+
+  <CtaBand />
+</BaseLayout>

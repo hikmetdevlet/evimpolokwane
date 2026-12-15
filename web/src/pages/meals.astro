@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import WeeklyMenu from '../components/sections/WeeklyMenu.astro';
+import InfoGrid from '../components/sections/InfoGrid.astro';
+import Split from '../components/sections/Split.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+
+const items = [
+  { title: 'Balanced meals', text: '[Description of the meals served – to be supplied.]' },
+  { title: 'Age-appropriate portions', text: '[Details – to be confirmed.]' },
+  { title: 'Dietitian-approved menus', text: '[Dietitian approval – to be verified by the school.]' },
+  { title: 'Allergies & special diets', text: '[Policy – to be confirmed by the school.]' },
+  { title: 'Food safety', text: '[Food safety information – to be confirmed.]' },
+];
+---
+
+<BaseLayout
+  title="Meals"
+  description="Healthy school meals at Evim Preschool in Polokwane: see this week's menu, plus extra gastronomy and farming activities."
+>
+  <PageHeader
+    eyebrow="Meals"
+    title="Healthy Meals. Happy Little Learners."
+    lead="[Short introduction to school meals – to be supplied.]"
+  />
+
+  <WeeklyMenu />
+
+  <InfoGrid heading="How we feed little learners" items={items} />
+
+  <Split
+    id="extras"
+    eyebrow="Extra activity"
+    heading="Gastronomy"
+    photo="Photo – cooking activity (parental consent required)"
+  >
+    <p>Cooking is a hands-on way to learn about food, numbers, colours and teamwork.</p>
+    <p>[Describe the gastronomy activities, age groups, how often and any extra cost – to be supplied.]</p>
+  </Split>
+
+  <Split eyebrow="Extra activity" heading="Farming" photo="Photo – farming activity" reverse>
+    <p>Understanding where food comes from builds respect for nature and for the people who grow it.</p>
+    <p>[Describe the farming activities, age groups, how often and any extra cost – to be supplied.]</p>
+  </Split>
+
+  <CtaBand />
+</BaseLayout>

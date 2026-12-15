@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Split from '../components/sections/Split.astro';
+import InfoGrid from '../components/sections/InfoGrid.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+
+const items = [
+  { title: 'Indoor play spaces', text: 'Calm, child-friendly rooms for learning and play. [Details – to be supplied.]' },
+  { title: 'Outdoor play areas', text: 'Fresh air and room to run. [Details and equipment – to be supplied.]' },
+  { title: 'Physical activities', text: 'Active play that builds strength, balance and coordination. [Activities – to be confirmed.]' },
+  { title: 'Creative play', text: 'Space to create, build and imagine. [Details – to be supplied.]' },
+  { title: 'Social interaction', text: 'Play that teaches children to share, take turns and make friends.' },
+    { title: 'Safe & secure', text: '[Safety practices – to be confirmed by the school.]' },
+  
+];
+---
+
+<BaseLayout
+  title="Facilities"
+  description="Indoor and outdoor play areas, creative spaces and a kitchen and garden at Evim Preschool in Polokwane."
+>
+  <PageHeader
+    eyebrow="Facilities"
+    title="Room to Explore. Space to Grow."
+    lead="[Short introduction to the school's facilities – to be supplied.]"
+  />
+
+  <Split heading="Indoor spaces" photo="Photo – indoor classroom (parental consent required)">
+    <p>[Description of the indoor spaces – to be supplied by the school.]</p>
+  </Split>
+
+  <Split heading="Outdoor play" photo="Photo – outdoor play area" reverse>
+    <p>[Description of the outdoor play areas – to be supplied by the school.]</p>
+  </Split>
+
+  <InfoGrid heading="What children enjoy" items={items} />
+  <CtaBand />
+</BaseLayout>

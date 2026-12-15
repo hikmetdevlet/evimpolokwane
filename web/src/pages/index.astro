@@ -4,6 +4,7 @@ import Hero from '../components/sections/Hero.astro';
 import WhyChoose from '../components/sections/WhyChoose.astro';
 import GamesBand from '../components/sections/GamesBand.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
+import Split from '../components/sections/Split.astro';
 ---
 
 <BaseLayout
@@ -12,6 +13,10 @@ import CtaBand from '../components/sections/CtaBand.astro';
 >
   <Hero />
   <WhyChoose />
+      <Split heading="Healthy Meals. Happy Little Learners." photo="Photo – a school meal (no children in frame)">
+    <p>[Short description of school meals – to be supplied.]</p>
+    <p><a href="/meals#menu" class="font-bold text-green hover:underline">See this week's menu →</a></p>
+  </Split>
   <GamesBand />
   <CtaBand />
 </BaseLayout>

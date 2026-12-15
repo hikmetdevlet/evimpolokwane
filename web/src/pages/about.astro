@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Split from '../components/sections/Split.astro';
+import InfoGrid from '../components/sections/InfoGrid.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+
+const values = [
+  { title: 'Kindness', text: 'Caring about others and showing it in small, everyday ways.' },
+  { title: 'Respect', text: 'Listening to others and looking after our things and spaces.' },
+  { title: 'Responsibility', text: 'Doing our part, one small task at a time.' },
+  { title: 'Sharing', text: 'Taking turns and enjoying things together.' },
+  { title: 'Confidence', text: 'Trying new things and believing in ourselves.' },
+  { title: 'Empathy', text: 'Understanding how others feel.' },
+  { title: 'Positive behaviour', text: 'Learning to get along with friends and teachers.' },
+];
+
+const team = [1, 2, 3].map(() => ({
+  title: '[Name]',
+  text: '[Role and qualifications – to be supplied by the school]',
+}));
+---
+
+<BaseLayout
+  title="About Us"
+  description="About Evim Preschool in Polokwane: our story, our values-based education, our educational approach and our caring educators."
+>
+  <PageHeader
+    eyebrow="About us"
+    title="Empowering Minds. Inspiring Hearts."
+    lead="[Short introduction to Evim Preschool – to be supplied.]"
+  />
+
+  <Split heading="Our story" photo="Photo – the school">
+    <p>[The story of Evim Preschool – to be supplied by the school.]</p>
+  </Split>
+
+  <InfoGrid id="values" heading="Growing Little Hearts with Strong Values." items={values} />
+
+  <Split id="approach" heading="Our educational approach" photo="Photo – learning in the classroom" reverse>
+    <p>[Describe the educational approach – to be supplied by the school.]</p>
+  </Split>
+
+  <InfoGrid id="team" heading="Caring Educators. Inspiring Young Minds." items={team} />
+
+  <CtaBand />
+</BaseLayout>
