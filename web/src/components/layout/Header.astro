@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/evim-logo.png';
+import { nav } from '../../data/site';
+import Button from '../ui/Button.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+
+<header class="bg-white shadow-[0_4px_16px_rgba(32,32,51,0.06)]">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
+    <a href="/" aria-label="Evim Preschool – home">
+      <Image
+        src={logo}
+        alt="Evim Preschool – Empowering Minds, Inspiring Hearts"
+        width={320}
+        class="h-14 w-auto sm:h-[76px]"
+      />
+    </a>
+
+    <nav aria-label="Main" class="hidden items-center gap-7 text-[15px] font-medium lg:flex">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class:list={[
+              'py-1 text-navy hover:text-green',
+              isActive(item.href) && 'underline decoration-logo-red decoration-[3px] underline-offset-8',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <div class="hidden sm:block">
+        <Button href="/admissions">Enrol Now</Button>
+      </div>
+      <button
+        id="menu-toggle"
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-full border-2 border-navy text-navy lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-sage lg:hidden">
+    <nav aria-label="Mobile" class="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-4">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class="rounded-lg px-3 py-3 font-medium text-navy hover:bg-sage"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <div class="pt-3">
+        <Button href="/admissions" class="w-full">Enrol Now</Button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="flex h-1" aria-hidden="true">
+    <div class="flex-1 bg-green"></div>
+    <div class="flex-1 bg-logo-red"></div>
+    <div class="flex-1 bg-logo-teal"></div>
+    <div class="flex-1 bg-sun"></div>
+  </div>
+</header>
+
+<script>
+  const button = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+
+  button?.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!open));
+    button.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+    menu?.classList.toggle('hidden', open);
+  });
+</script>

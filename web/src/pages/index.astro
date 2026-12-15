@@ -1,23 +1,21 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import logo from '../assets/evim-logo.png';
+import Button from '../components/ui/Button.astro';
 ---
 
 <BaseLayout
   title="Evim Preschool"
   description="Evim Preschool, Polokwane: a warm, values-based early learning environment. Our new website is on its way."
 >
-  <main class="flex min-h-screen flex-col items-center justify-center gap-8 px-6 text-center">
-    <Image
-      src={logo}
-      alt="Evim Preschool – Empowering Minds, Inspiring Hearts"
-      width={360}
-      class="h-auto w-[260px] sm:w-[360px]"
-    />
-    <h1 class="max-w-2xl text-4xl sm:text-5xl">Our new website is on its way.</h1>
-    <p class="max-w-xl text-lg text-muted">
-      Evim Preschool · Polokwane, South Africa. [Contact details – to be supplied]
+  <section class="mx-auto flex max-w-3xl flex-col items-center gap-6 px-6 py-24 text-center">
+    <p class="text-sm font-bold uppercase tracking-[0.12em] text-coral">Evim Preschool · Polokwane</p>
+    <h1 class="text-5xl leading-[1.05] sm:text-6xl">Growing Little Hearts with Strong Values.</h1>
+    <p class="max-w-xl text-lg leading-relaxed">
+      [Short introduction to Evim Preschool – to be supplied by the school.] Our new website is on its way.
     </p>
-  </main>
+    <div class="mt-2 flex flex-wrap justify-center gap-4">
+      <Button href="/admissions">Enrol Now</Button>
+      <Button href="/contact" variant="outline">Book a School Visit</Button>
+    </div>
+  </section>
 </BaseLayout>
