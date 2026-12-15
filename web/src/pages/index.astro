@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import logo from '../assets/evim-logo.png';
+---
+
+<BaseLayout
+  title="Evim Preschool"
+  description="Evim Preschool, Polokwane: a warm, values-based early learning environment. Our new website is on its way."
+>
+  <main class="flex min-h-screen flex-col items-center justify-center gap-8 px-6 text-center">
+    <Image
+      src={logo}
+      alt="Evim Preschool – Empowering Minds, Inspiring Hearts"
+      width={360}
+      class="h-auto w-[260px] sm:w-[360px]"
+    />
+    <h1 class="max-w-2xl text-4xl sm:text-5xl">Our new website is on its way.</h1>
+    <p class="max-w-xl text-lg text-muted">
+      Evim Preschool · Polokwane, South Africa. [Contact details – to be supplied]
+    </p>
+  </main>
+</BaseLayout>

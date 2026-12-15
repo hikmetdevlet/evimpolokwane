@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  /* Marka paleti (brief) */
+  --color-green: #087A59;
+  --color-green-dark: #065C43;
+  --color-navy: #202033;
+  --color-cream: #F5F1E8;
+  --color-sage: #E4EEE6;
+  --color-coral: #D85A48;
+  --color-turquoise: #B7DDE0;
+  --color-ink: #30352F;
+  --color-muted: #5F655B; /* brief'teki #777D73 krem üzerinde okunmuyor, koyulaştırıldı */
+
+  /* Logodan gelen vurgu renkleri (küçük alanlarda kullanılacak) */
+  --color-logo-red: #D2231A;
+  --color-logo-teal: #38B8C0;
+  --color-logo-teal-dark: #167C85;
+  --color-sun: #F5B82E;
+
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "DM Serif Display", ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-serif text-navy; font-weight: 400; }
+  :focus-visible { outline: 3px solid var(--color-logo-teal-dark); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
