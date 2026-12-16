@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Split from '../components/sections/Split.astro';
+import InfoGrid from '../components/sections/InfoGrid.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+
+const themes = [1, 2, 3].map(() => ({
+  title: '[Value or theme]',
+  text: '[Short description – to be supplied by the school]',
+}));
+---
+
+<BaseLayout
+  title="Values Education"
+  description="Values Education is Evim Preschool's own curriculum in Polokwane, helping young children grow in kindness, respect and character."
+>
+  <PageHeader
+    eyebrow="Values Education"
+    title="Growing Little Hearts with Strong Values."
+    lead="[Introduction to our Values Education curriculum – to be supplied.]"
+  />
+
+  <Split heading="Our own curriculum" photo="Image – cover or page from the Values Education book">
+    <p>[What Values Education is, who developed it and why – to be supplied by the school.]</p>
+  </Split>
+
+  <InfoGrid heading="What children learn" items={themes} />
+
+  <Split heading="How it works in the classroom" photo="Image – page or illustration from the book" reverse>
+    <p>[Stories, activities, songs, frequency and age groups – to be supplied by the school.]</p>
+  </Split>
+
+  <CtaBand />
+</BaseLayout>
