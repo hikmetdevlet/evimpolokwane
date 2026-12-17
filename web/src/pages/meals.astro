@@ -6,12 +6,9 @@ import InfoGrid from '../components/sections/InfoGrid.astro';
 import Split from '../components/sections/Split.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
 
-const items = [
-  { title: 'Balanced meals', text: '[Description of the meals served – to be supplied.]' },
-  { title: 'Age-appropriate portions', text: '[Details – to be confirmed.]' },
-  { title: 'Dietitian-approved menus', text: '[Dietitian approval – to be verified by the school.]' },
-  { title: 'Allergies & special diets', text: '[Policy – to be confirmed by the school.]' },
-  { title: 'Food safety', text: '[Food safety information – to be confirmed.]' },
+const items = [{ title: 'Freshly prepared at school', text: 'Our meals are prepared at school every day, not brought in.' },
+{ title: 'Dietitian-approved menus', text: 'Our menus are approved by a dietitian to give children the balanced nutrition they need.' },
+{ title: 'Variety every week', text: 'A two-week rotating menu with fruit, vegetables, whole grains, lean meat, beans and dairy.' },
 ];
 ---
 
@@ -22,7 +19,7 @@ const items = [
   <PageHeader
     eyebrow="Meals"
     title="Healthy Meals. Happy Little Learners."
-    lead="[Short introduction to school meals – to be supplied.]"
+    lead="Every day at Evim, children enjoy breakfast, lunch and two healthy snacks, freshly prepared at school. Our dietitian-approved menu rotates over two weeks, so there is always variety."
   />
 
   <WeeklyMenu />

@@ -18,18 +18,30 @@ const themes = [1, 2, 3].map(() => ({
   <PageHeader
     eyebrow="Values Education"
     title="Growing Little Hearts with Strong Values."
-    lead="[Introduction to our Values Education curriculum – to be supplied.]"
+    lead="Instilling respect, kindness, sharing, honesty and care."
   />
 
   <Split heading="Our own curriculum" photo="Image – cover or page from the Values Education book">
-    <p>[What Values Education is, who developed it and why – to be supplied by the school.]</p>
+    <p>Values Education is Evim's own curriculum. It instils good manners in every child: respect, kindness, sharing, honesty and care for others and the world around them.</p>
   </Split>
 
-  <InfoGrid heading="What children learn" items={themes} />
+  <InfoGrid heading="What children learn" items={ [
+    { title: 'Respect', text: 'Speaking gently, listening to others and respecting teachers and elders.' },
+    { title: 'Kindness', text: 'Noticing how others feel, helping, and being gentle with friends.' },
+    { title: 'Sharing', text: 'Playing together, taking turns and sharing with others.' },
+    { title: 'Honesty', text: 'Telling the truth and admitting mistakes.' },
+    { title: 'Care', text: 'Looking after belongings, nature, animals and the classroom.' },
+    { title: 'Good manners', text: 'Greetings, please, thank you and sorry, and table etiquette.' },
+  ]}  />
 
   <Split heading="How it works in the classroom" photo="Image – page or illustration from the book" reverse>
-    <p>[Stories, activities, songs, frequency and age groups – to be supplied by the school.]</p>
-  </Split>
+  <p>Each lesson follows a simple, joyful routine built around the Values Education book.</p>
+  <ol class="mt-4 list-decimal space-y-3 pl-5">
+    <li><strong>Look and talk.</strong> Children explore the book's activities together while the teacher asks engaging questions. Every child is given a chance to answer.</li>
+    <li><strong>One clear message.</strong> The message of the lesson is repeated throughout, so it is easy for children to remember.</li>
+    <li><strong>Learn by doing.</strong> Children colour, draw and solve puzzles from the book while the teacher gently repeats what they are learning.</li>
+  </ol>
+</Split>
 
   <CtaBand />
 </BaseLayout>
