@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/sections/PageHeader.astro';
 import ThinkingLevels from '../components/sections/ThinkingLevels.astro';
 import ShapePath from '../components/sections/ShapePath.astro';
 import ActivityCard from '../components/ui/ActivityCard.astro';
@@ -8,7 +7,7 @@ import BookFan from '../components/ui/BookFan.astro';
 import Endorsements from '../components/sections/Endorsements.astro';
 import ThreePoints from '../components/sections/ThreePoints.astro';
 import { getActivities } from '../lib/activities';
-import { benefits, seriesFacts, thinkingSkills } from '../data/thinking';
+import { benefits, seriesFacts, thinkingSkills, watchFor } from '../data/thinking';
 
 const activities = (await getActivities()).filter((a) => a.data.area === 'think');
 ---
@@ -16,11 +15,16 @@ const activities = (await getActivities()).filter((a) => a.data.area === 'think'
   title="Thinking Skills with TÜZDER"
   description="Twice a week, 4 and 5 year olds at Evim Preschool in Polokwane practise attention, logic and problem solving with TÜZDER books. Free puzzles to print."
 >
-  <PageHeader title="Little minds, learning to think." lead="Twice a week, our 4 and 5 year olds solve mazes, crack patterns and follow clues with the TÜZDER thinking skills books." bg="bg-butter">
-    <BookFan />
-  </PageHeader>
-
-  <section class="gutter bg-green-dark py-[clamp(36px,5vw,64px)] text-white"><div class="wrap"><h2 class="mb-7 text-[clamp(30px,3.4vw,44px)] leading-[1.1] text-white">Recommended and approved by educators</h2><Endorsements /></div></section>
+  <section class="dots gutter bg-slate pb-[clamp(96px,11vw,150px)] pt-[clamp(40px,6vw,76px)] text-white">
+    <div class="wrap two items-center">
+      <div class="flex flex-col gap-[22px]">
+        <h1 class="t-page text-white">Little minds, learning to think.</h1>
+        <p class="t-lead max-w-[34em] text-white">Twice a week, our 4 and 5 year olds solve mazes, crack patterns and follow clues with the TÜZDER thinking skills books.</p>
+      </div>
+      <BookFan />
+    </div>
+  </section>
+  <section aria-label="Recommended and approved" class="gutter relative z-10 -mt-[clamp(56px,6vw,84px)]"><div class="wrap shadow-[0_18px_44px_rgb(32_32_51/.12)] rounded-[24px]"><Endorsements /></div></section>
 
   <section class="gutter band">
     <div class="wrap">
@@ -32,7 +36,7 @@ const activities = (await getActivities()).filter((a) => a.data.area === 'think'
     </div>
   </section>
 
-  <section id="books" class="gutter band bg-paper">
+  <section id="books" class="gutter band bg-[#F5F7FA]">
     <div class="wrap">
       <div class="mb-11 flex max-w-[760px] flex-col gap-4">
         <h2 class="t-section">Three levels, one small step at a time</h2>
@@ -41,31 +45,39 @@ const activities = (await getActivities()).filter((a) => a.data.area === 'think'
       <ThinkingLevels />
       <div class="mt-4 border-t border-rule pt-9">
         <h3 class="t-item mb-5">What children practise</h3>
-        <ul class="flex flex-wrap gap-2.5">{thinkingSkills.map((s) => <li class="rounded-full bg-mist px-5 py-2 text-[17px] font-medium text-navy">{s}</li>)}</ul>
+        <ul class="flex flex-wrap gap-2.5">{thinkingSkills.map((s) => <li class="rounded-full border border-rule bg-white px-5 py-2 text-[17px] font-medium text-navy">{s}</li>)}</ul>
       </div>
     </div>
   </section>
 
-  <section id="try" class="gutter band bg-sky"><div class="wrap"><ShapePath /></div></section>
+  <section id="try" class="gutter band"><div class="wrap"><ShapePath /></div></section>
 
-  <section id="home" class="gutter band">
+  <section id="home" class="gutter band bg-[#F5F7FA]">
     <div class="wrap">
-      <div class="mb-10 flex flex-wrap items-end justify-between gap-5">
-        <div class="flex max-w-[680px] flex-col gap-3.5"><h2 class="t-section">Ten minutes at home</h2><p class="t-body">We drew these puzzles for families. Print one, sit down next to your child and let them lead.</p></div>
+      <div class="flex max-w-[820px] flex-col gap-4">
+        <h2 class="t-section">Try it at home, and watch your child think.</h2>
+        <p class="t-lead">These puzzles practise the same skills as our books. Print one, sit beside your child and let them lead. The way they work tells you more than the right answer.</p>
+      </div>
+      <ol class="mb-14 mt-10 grid gap-x-10 gap-y-7 md:grid-cols-3">
+        {watchFor.map((x) => <li class="border-t-4 border-sun pt-5"><h3 class="t-item">{x.title}</h3><p class="t-body mt-2.5">{x.text}</p></li>)}
+      </ol>
+      <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-8 gap-y-12">{activities.map((a) => <ActivityCard activity={a} quiet />)}</ul>
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-x-10 gap-y-5 border-t border-rule pt-8">
+        <p class="t-body max-w-[34em]">Praise the trying as well as the answer. If something surprises you, tell your child’s teacher.</p>
         <a href="/parents" class="more self-auto text-green">See all activities</a>
       </div>
-      <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-8 gap-y-12">{activities.map((a) => <ActivityCard activity={a} />)}</ul>
     </div>
   </section>
 
-  <section class="gutter band bg-paper">
+  <section class="gutter band">
     <div class="wrap two items-start">
       <div class="flex flex-col gap-4">
         <h2 class="t-section">About the books</h2>
         <p class="t-body">The publisher designed the series for children aged 4 to 6.</p>
       </div>
       <div>
-        <dl class="border-b border-rule">{seriesFacts.map((f) => <div class="grid gap-x-6 gap-y-1 border-t border-rule py-4 text-lg sm:grid-cols-[170px_1fr]"><dt class="font-bold text-navy">{f.name}</dt><dd>{f.value}</dd></div>)}</dl>
+        <dl class="border-b border-rule">{seriesFacts.map((f) => <div class="grid gap-x-6 gap-y-1 border-t border-rule py-4 text-lg sm:grid-cols-[210px_1fr]"><dt class="font-bold text-navy">{f.name}</dt><dd>{f.value}</dd></div>)}</dl>
+        <p class="t-small mt-4">Information about the series comes from the publisher.</p>
       </div>
     </div>
   </section>

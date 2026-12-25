@@ -10,7 +10,7 @@ const plans = weeklyPlans.map((ids) => ids.flatMap((id) => activities.find((a) =
 <div id="this-week">
   <div class="mb-9 flex max-w-[760px] flex-col gap-3.5">
     <h2 class="t-section">This week at home</h2>
-    <p class="t-body">Dear parents, please choose at least one of these to do with your child this week. Ten quiet minutes together are enough. Your child is welcome to bring a finished page to school and show their teacher.</p>
+    <p class="t-body">Dear parents, please choose at least one of these to do with your child this week. Sit beside them, let them lead, and notice how they think. Your child is welcome to bring a finished page to school and show their teacher.</p>
   </div>
   {plans.map((plan, i) => (
     <ul data-plan hidden={i > 0} class="grid gap-6 lg:grid-cols-3">

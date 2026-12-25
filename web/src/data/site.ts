@@ -34,7 +34,7 @@ export const nav = [
   { label: 'Home', href: '/' },
   { label: 'Our Story', href: '/about' },
   { label: 'Values Education', href: '/values-education' },
-  { label: 'Learn & Play', href: '/programmes' },
+  { label: 'Thinking Skills', href: '/thinking-skills' },
   { label: 'Our Kitchen', href: '/meals' },
   { label: 'Our Spaces', href: '/facilities' },
   { label: 'Parents’ Corner', href: '/parents' },

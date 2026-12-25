@@ -10,6 +10,7 @@
   --color-teal: #38B8C0;
   --color-teal-dark: #167C85;
   --color-sun: #F5B82E;
+  --color-slate: #47526B; /* Thinking Skills: kitapların arka kapağındaki gri */
 
   /* Zeminler */
   --color-paper: #F3F8FC;
@@ -133,3 +134,12 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Thinking Skills: noktalı zemin, sağ üstten sola doğru söner */
+.dots { position: relative; isolation: isolate; }
+.dots::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle, rgb(255 255 255 / .2) 4px, transparent 4.6px) 0 0 / 22px 22px;
+  mask-image: linear-gradient(250deg, #000, transparent 62%);
+}
+@media (max-width: 800px) { .dots::before { opacity: .45; } }

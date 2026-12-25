@@ -6,7 +6,7 @@ import { getPosts } from '../../lib/blog';
 const hasPosts = (await getPosts()).length > 0;
 const links = [
   ...nav.filter((n) => n.href !== '/'),
-  { label: 'Thinking skills', href: '/thinking-skills' },
+  { label: 'Programmes and hours', href: '/programmes' },
   ...(hasPosts ? [{ label: 'Blog', href: '/blog' }] : []),
   { label: 'Admissions', href: '/admissions' },
   { label: 'Forms and documents', href: '/admissions#documents' },

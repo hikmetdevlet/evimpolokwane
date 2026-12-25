@@ -8,7 +8,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => {
   if (href === '/') return path === '/';
   if (href === '/parents' && path.startsWith('/blog')) return true; // blog da Parents’ Corner'a aittir
-  if (href === '/programmes' && path === '/thinking-skills') return true;
   return path === href || path.startsWith(`${href}/`);
 };
 ---
