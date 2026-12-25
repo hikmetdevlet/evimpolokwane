@@ -1,0 +1,15 @@
+---
+import Todo from '../ui/Todo.astro';
+import { faqs } from '../../data/faqs';
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const list = faqs.filter((f) => (home ? f.home && f.a : f.a || import.meta.env.DEV));
+---
+<div class="border-b border-rule">
+  {list.map((f) => (
+    <details class="group border-t border-rule">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-xl font-bold leading-[1.3] text-navy [&::-webkit-details-marker]:hidden">{f.q}<span aria-hidden="true" class="font-serif text-[32px] font-normal leading-none text-red transition-transform group-open:rotate-45">+</span></summary>
+      <div class="pb-6">{f.a ? <p class="t-body">{f.a}</p> : <Todo>Cevap: src/data/faqs.ts</Todo>}</div>
+    </details>
+  ))}
+</div>

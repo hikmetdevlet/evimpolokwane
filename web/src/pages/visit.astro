@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnquiryForm from '../components/forms/EnquiryForm.astro';
+import SchoolPhoto from '../components/ui/SchoolPhoto.astro';
+import ThreePoints from '../components/sections/ThreePoints.astro';
+import Todo from '../components/ui/Todo.astro';
+import Button from '../components/ui/Button.astro';
+import { mapUrl, site } from '../data/site';
+const ask = ['Who will be my child’s teacher?', 'How do you help a new child to settle in?', 'Who may collect my child, and how do you check?', 'What happens if my child gets sick or hurt at school?', 'How will I know what my child is learning?', 'What does a normal day look like?'];
+---
+<BaseLayout title="Book a School Visit" description="Visit Evim Preschool in Nirvana, Polokwane. Choose a day, see the classrooms and kitchen, meet the teachers and ask us anything." visitBand={false}>
+  <section class="gutter bg-sky pb-[clamp(56px,7vw,88px)] pt-[clamp(40px,6vw,72px)]">
+    <div class="wrap flex flex-col gap-[clamp(28px,4vw,48px)]">
+      <div class="flex max-w-[900px] flex-col gap-5">
+        <h1 class="t-page">Come and see the school.</h1>
+        <p class="t-lead max-w-[34em]">Tell us which day suits you. We will confirm a time with you.</p>
+      </div>
+      <EnquiryForm visit />
+    </div>
+  </section>
+
+  <section class="gutter band">
+    <div class="wrap">
+      <h2 class="t-section mb-9">What you will see</h2>
+      <Todo>Ziyaret ne kadar sürüyor, hangi saatlerde, kim karşılıyor? Yazarsanız eklenir: src/pages/visit.astro</Todo>
+      <ThreePoints items={[
+        { title: 'The rooms', text: 'Walk through the classrooms and the indoor and outdoor play areas.', color: '#D2231A' },
+        { title: 'The people', text: 'Meet the teachers and see how they are with the children.', color: '#F5B82E' },
+        { title: 'The kitchen', text: 'See where the meals are cooked, and what is on the menu.', color: '#38B8C0' },
+        { title: 'The gate', text: 'See how children and visitors come in and go out.', color: '#087A59' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="gutter band bg-paper">
+    <div class="wrap two items-start">
+      <div class="flex flex-col gap-4"><h2 class="t-section">Good questions to ask any preschool</h2><p class="t-body">Take these with you, to us or to any other school you visit. The answers will tell you a lot.</p></div>
+      <ul class="border-b border-rule">{ask.map((q) => <li class="border-t border-rule py-4 text-[19px] font-medium leading-[1.45] text-navy">{q}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="gutter bg-green py-[clamp(40px,6vw,80px)] text-white">
+    <div class="wrap flex flex-wrap items-center gap-x-[clamp(32px,5vw,72px)] gap-y-8">
+      <div class="min-w-0 flex-[1.25_1_420px] max-[480px]:basis-full"><SchoolPhoto /></div>
+      <div class="flex min-w-0 flex-[1_1_320px] flex-col items-start gap-5">
+        <h2 class="text-[clamp(34px,4.4vw,54px)] leading-[1.06] text-white">Look for the <span class="whitespace-nowrap">hot-air</span> balloons.</h2>
+        <p class="text-[19px] leading-relaxed">We are at {site.street}, {site.suburb}, {site.city}.</p>
+        <Button href={mapUrl} variant="white" external>Open in Google Maps</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

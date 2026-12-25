@@ -5,10 +5,10 @@ import { getPosts } from '../../lib/blog';
 
 const hasPosts = (await getPosts()).length > 0;
 const links = [
-  ...nav.filter((n) => n.href !== '/'),
-  { label: 'Programmes and hours', href: '/programmes' },
+  ...nav.filter((n) => n.href !== '/admissions'),
   ...(hasPosts ? [{ label: 'Blog', href: '/blog' }] : []),
-  { label: 'Admissions', href: '/admissions' },
+  { label: 'Fees and admissions', href: '/admissions' },
+  { label: 'Book a visit', href: '/visit' },
   { label: 'Forms and documents', href: '/admissions#documents' },
 ];
 const numbers = [
@@ -45,6 +45,6 @@ const link = 'py-1.5 hover:underline';
         {links.map(({ label, href }) => <a href={href} class={link}>{label}</a>)}
       </nav>
     </div>
-    <p class="mt-9 border-t border-[#4A4B62] pt-5 text-[15px] text-[#C9D3DE]">© {new Date().getFullYear()} {site.name}. A non-profit organisation.</p>
+    <p class="mt-9 border-t border-[#4A4B62] pt-5 text-[15px] text-[#C9D3DE]">© {new Date().getFullYear()} {site.name}. A non-profit organisation. <a href="/privacy" class="underline underline-offset-4 hover:text-white">Privacy</a></p>
   </div>
 </footer>

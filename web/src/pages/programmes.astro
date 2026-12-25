@@ -6,7 +6,7 @@ import GamesPanel from '../components/sections/GamesPanel.astro';
 import Extras from '../components/sections/Extras.astro';
 import Classroom from '../components/art/Classroom.astro';
 import Todo from '../components/ui/Todo.astro';
-import { levels, options } from '../data/programmes';
+import { options } from '../data/programmes';
 ---
 <BaseLayout
   title="Programmes"
@@ -20,7 +20,7 @@ import { levels, options } from '../data/programmes';
     <div class="wrap">
       <div class="mb-10 flex max-w-[760px] flex-col gap-3.5">
         <h2 class="t-section">Choose the day that suits your family</h2>
-        <p class="t-body">Doors open at 7:00.</p>
+        <p class="t-body">Doors open at 7:00, Monday to Friday. Meals are included in the half-day and full-day fees.</p>
       </div>
       <div class="flex flex-col gap-[30px]">
         {options.map((o) => (
@@ -29,6 +29,7 @@ import { levels, options } from '../data/programmes';
               <h3 class="text-[30px] leading-[1.1]">{o.name}</h3>
               <p class="text-lg font-bold text-navy">{o.time}</p>
             </div>
+            <p class="text-[17px]">{o.price}</p>
             <div aria-hidden="true" class="relative h-[34px] rounded-lg bg-mist"><div class:list={['absolute inset-y-0 rounded-lg', o.bar]} style={`left:${o.start}%;width:${o.width}%`}></div></div>
           </div>
         ))}
@@ -44,13 +45,13 @@ import { levels, options } from '../data/programmes';
         <p class="t-body">Children join from age 2 and grow through three levels. Our sister school continues from Grade R to Grade 12, on a separate campus.</p>
       </div>
       <Levels />
-      {!levels[0].ages && <div class="mt-7 max-w-[560px]"><Todo>Grupların yaşları: src/data/programmes.ts</Todo></div>}
+      <div class="mt-7 max-w-[560px]"><Todo>Günlük program (saat saat) ve grupların kesin yaşları gerekli.</Todo></div>
     </div>
   </section>
 
   <section class="gutter band">
     <div class="wrap">
-      <div id="games"><GamesPanel /></div>
+      <div id="games"><GamesPanel compact /></div>
       <h2 id="extras" class="t-section mb-7 mt-[clamp(44px,7vw,88px)]">Extra activities</h2>
       <Extras />
     </div>

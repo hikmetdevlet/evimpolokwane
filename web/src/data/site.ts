@@ -31,11 +31,12 @@ export const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeU
 
 // Menü adları. Yalnızca label'ı değiştirin, adresler (href) aynı kalsın.
 export const nav = [
-  { label: 'Home', href: '/' },
   { label: 'Our Story', href: '/about' },
+  { label: 'Programmes', href: '/programmes' },
   { label: 'Values Education', href: '/values-education' },
   { label: 'Thinking Skills', href: '/thinking-skills' },
   { label: 'Our Kitchen', href: '/meals' },
   { label: 'Our Spaces', href: '/facilities' },
   { label: 'Parents’ Corner', href: '/parents' },
+  { label: 'Fees', href: '/admissions' },
 ];

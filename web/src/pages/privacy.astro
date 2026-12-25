@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="Privacy" description="How the Evim Preschool Polokwane website handles your information." visitBand={false}>
+  <section class="gutter band"><div class="wrap"><div class="prose max-w-[720px]">
+    <h1 class="t-page">Privacy</h1>
+    <p>This website is made to give information. It has no accounts, and it does not ask you to sign up.</p>
+    <h2>Our forms</h2>
+    <p>The visit and enquiry forms do not save or send anything by themselves. They write a message for you. Your information reaches the school only when you send that message on WhatsApp or by email. Those services have their own privacy rules.</p>
+    <h2>What stays on your device</h2>
+    <p>If you tick “We did it” in the Parents’ Corner, your own browser remembers it for that week. The school cannot see it. You can remove it by clearing your browser data.</p>
+    <h2>Hosting</h2>
+    <p>The company that hosts this website may keep basic technical records, such as the internet address of a visitor, to keep the service safe and working.</p>
+    <h2>Children</h2>
+    <p>We do not show photographs of children on this website. Please do not send us photographs or medical details of your child through a first enquiry.</p>
+    <h2>Admission form</h2>
+    <p>The admission form explains how the school stores and uses the information you give when your child joins.</p>
+    <h2>Questions</h2>
+    <p>To ask about your information, or to have it corrected or removed, write to <a href={`mailto:${site.email}`}>{site.email}</a> or phone {site.phone}.</p>
+  </div></div></section>
+</BaseLayout>

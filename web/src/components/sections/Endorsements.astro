@@ -1,6 +1,8 @@
 ---
-// İki onay ve altında kitapların yöntemi
+// İki onay ve altında kitapların yöntemi. short: telefonda alt satır gizlenir (ana sayfa)
 import { approach, endorsements } from '../../data/thinking';
+interface Props { short?: boolean }
+const { short = false } = Astro.props;
 ---
 <div class="overflow-hidden rounded-[24px] border border-[#DADFE8] bg-white text-ink">
   <ul class="grid md:grid-cols-2">
@@ -23,7 +25,7 @@ import { approach, endorsements } from '../../data/thinking';
       </li>
     ))}
   </ul>
-  <ul class="grid border-t border-[#DADFE8] bg-[#F5F7FA] md:grid-cols-2">
+  <ul class:list={['grid border-t border-[#DADFE8] bg-[#F5F7FA] md:grid-cols-2', short && 'max-md:hidden']}>
     {approach.map((a, n) => <li class:list={['px-[clamp(18px,3vw,38px)] py-5', n > 0 && 'border-t border-[#DADFE8] md:border-l md:border-t-0']}><p class="text-[17px] leading-normal"><strong class="block text-navy">{a.name}</strong>{a.text}</p></li>)}
   </ul>
 </div>

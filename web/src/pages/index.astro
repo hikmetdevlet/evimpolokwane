@@ -5,12 +5,15 @@ import BookCovers from '../components/sections/BookCovers.astro';
 import ValuesList from '../components/sections/ValuesList.astro';
 import TodaysMenu from '../components/sections/TodaysMenu.astro';
 import GamesPanel from '../components/sections/GamesPanel.astro';
-import Extras from '../components/sections/Extras.astro';
+import Faqs from '../components/sections/Faqs.astro';
+import FeeCards from '../components/sections/FeeCards.astro';
+import ThreePoints from '../components/sections/ThreePoints.astro';
 import Safety from '../components/sections/Safety.astro';
 import Button from '../components/ui/Button.astro';
 import SheetFan from '../components/ui/SheetFan.astro';
 import Levels from '../components/sections/Levels.astro';
 import { site } from '../data/site';
+import { feeYear, onceOffTotal } from '../data/fees';
 import { getActivities } from '../lib/activities';
 
 const activities = await getActivities();
@@ -18,8 +21,14 @@ const activities = await getActivities();
 const facts = [
   { big: '2 to 5', text: 'years old, from Play Group to Grade RR. Grade R to Grade 12 continue at our sister school, on a separate campus.' },
   { big: '7:00', text: 'doors open, with half day, full day and aftercare. We close at 17:00.' },
-  { big: '4 meals', text: 'cooked at school every day: breakfast, mid-morning snack, lunch and afternoon snack.' },
+  { big: '4 meals', text: 'for full-day children, cooked at school. Half day has breakfast and a snack. All included in the fees.' },
   { big: 'Nearly 10', text: 'years of early learning in Polokwane.' },
+];
+
+const why = [
+  { title: 'Real food, every day', text: 'Meals are cooked in our own kitchen on a dietitian-approved menu, and they are included in the fees.', color: '#D2231A' },
+  { title: 'Good hearts, clear minds', text: 'Values Education from Grade RRR, and thinking skills twice a week for children aged 4 and 5.', color: '#F5B82E' },
+  { title: 'One path to Grade 12', text: 'From Grade R, children can continue at our sister school, on a separate campus.', color: '#087A59' },
 ];
 
 const home = new URL('/', Astro.site).href;
@@ -45,7 +54,7 @@ const jsonLd = {
   <HouseHero />
 
   <section class="gutter py-[clamp(36px,5.5vw,72px)]">
-    <div class="wrap grid grid-cols-[repeat(auto-fit,minmax(min(150px,100%),1fr))] gap-x-6 gap-y-8">
+    <div class="wrap grid grid-cols-[repeat(auto-fit,minmax(min(130px,100%),1fr))] gap-x-6 gap-y-8">
       {facts.map(({ big, text }) => (
         <div class="flex flex-col gap-1.5 border-t-2 border-navy pt-4">
           <p class="font-serif text-[clamp(34px,3.6vw,46px)] leading-[1.05] text-navy">{big}</p>
@@ -56,6 +65,26 @@ const jsonLd = {
   </section>
 
   <section class="gutter band bg-paper">
+    <div class="wrap">
+      <h2 class="t-section mb-9">Why Evim?</h2>
+      <ThreePoints items={why} />
+    </div>
+  </section>
+
+  <section class="gutter band">
+    <div class="wrap">
+      <div class="mb-11 flex max-w-[760px] flex-col gap-4">
+        <h2 class="t-section">A place for every age</h2>
+        <p class="t-body">Half day, full day or aftercare. Farming, gastronomy and messy play are extra activities for busy hands.</p>
+        <a href="/programmes" class="more text-green">See our programmes and hours</a>
+      </div>
+      <Levels />
+    </div>
+  </section>
+
+  <Safety><a href="/facilities" class="more text-green-dark">See our facilities</a></Safety>
+
+  <section class="gutter band bg-white">
     <div class="wrap flex flex-wrap gap-x-[clamp(40px,6vw,88px)] gap-y-10">
       <div class="flex min-w-0 flex-[1_1_300px] flex-col gap-5">
         <h2 class="t-section">Five words we live by, every day.</h2>
@@ -67,21 +96,24 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="gutter band"><div class="wrap"><GamesPanel /></div></section>
+  <section class="gutter pb-[clamp(56px,7vw,104px)]"><div class="wrap"><GamesPanel /></div></section>
 
   <TodaysMenu />
 
-  <section class="gutter band">
+  <section id="fees" class="gutter band bg-paper">
     <div class="wrap">
-      <div class="mb-7 flex flex-col gap-3.5">
-        <h2 class="t-section">Little hands, busy with real things.</h2>
-        <p class="t-body">Three extra activities that go beyond the classroom.</p>
-      </div>
-      <Extras />
+      <div class="mb-9 flex max-w-[760px] flex-col gap-3.5"><h2 class="t-section">Simple fees, with meals included</h2><p class="t-body">Monthly fees for {feeYear}. Registration, uniform and textbooks are once-off, {onceOffTotal} together.</p></div>
+      <FeeCards />
+      <div class="mt-8 flex flex-wrap gap-x-8 gap-y-3"><a href="/admissions#fees" class="more self-auto text-green">See all fees</a><a href="/admissions#documents" class="more self-auto text-green">Get the admission form</a></div>
     </div>
   </section>
 
-  <Safety><a href="/facilities" class="more text-green-dark">See our facilities</a></Safety>
+  <section class="gutter band">
+    <div class="wrap two items-start">
+      <div class="flex flex-col items-start gap-4"><h2 class="t-section">Questions parents ask</h2><a href="/admissions" class="more text-green">More questions and answers</a></div>
+      <Faqs home />
+    </div>
+  </section>
 
   <section class="gutter bg-mint pt-[clamp(36px,7vw,88px)]">
     <div class="wrap two items-end">
@@ -90,18 +122,7 @@ const jsonLd = {
         <p class="t-body">Free activities to print and enjoy with your child: colouring, counting, simple recipes and small acts of kindness. No sign-up.</p>
         <Button href="/parents">Visit the Parents’ Corner</Button>
       </div>
-      <SheetFan activities={activities} ids={['rainbow-fruit-cups', 'my-kindness-week', 'my-bean-diary']} />
-    </div>
-  </section>
-
-  <section class="gutter band">
-    <div class="wrap">
-      <div class="mb-11 flex max-w-[760px] flex-col gap-4">
-        <h2 class="t-section">From first steps to Grade 12.</h2>
-        <p class="t-body">Children start with us at 2. From Grade R, our sister school takes them all the way to Grade 12, on a separate campus.</p>
-        <a href="/programmes" class="more text-green">See our programmes and hours</a>
-      </div>
-      <Levels />
+      <div class="max-md:hidden"><SheetFan activities={activities} ids={['rainbow-fruit-cups', 'my-kindness-week', 'my-bean-diary']} /></div>
     </div>
   </section>
 </BaseLayout>

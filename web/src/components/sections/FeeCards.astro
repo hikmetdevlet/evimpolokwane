@@ -1,0 +1,12 @@
+---
+import { monthly } from '../../data/fees';
+---
+<ul class="grid gap-5 md:grid-cols-3">
+  {monthly.map((m) => (
+    <li class="flex flex-col gap-2 rounded-[22px] border border-line bg-white p-[clamp(22px,2.6vw,32px)]">
+      <h3 class="font-sans text-xl font-bold text-navy">{m.name}</h3>
+      <p class="font-serif text-[clamp(38px,4vw,52px)] leading-none text-navy">{m.price}<span class="ml-2 font-sans text-[17px] text-muted">a month</span></p>
+      <p class="text-[17px] leading-normal">{m.time}{m.meals && <><br />{m.meals}</>}</p>
+    </li>
+  ))}
+</ul>

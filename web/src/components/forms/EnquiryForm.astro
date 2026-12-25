@@ -4,12 +4,30 @@ import { site, whatsappUrl } from '../../data/site';
 // Bu form hiçbir yere veri göndermez ve kaydetmez: cevaplardan bir WhatsApp ya da e-posta mesajı hazırlar.
 const field = 'min-h-[52px] w-full rounded-xl border-[1.5px] border-[#7B8794] bg-white px-3.5 py-2.5 text-[17px] text-navy';
 const label = 'text-base font-bold text-navy';
-const start = 'Hello Evim Preschool!\nI would like to know more about enrolling my child.\nI would also like to visit the school.';
+// visit: okul ziyareti formu (/visit), yoksa kayıt sorusu (/admissions)
+interface Props { visit?: boolean }
+const { visit = false } = Astro.props;
+const start = visit ? 'Hello Evim Preschool!\nI would like to visit the school.' : 'Hello Evim Preschool!\nI would like to know more about enrolling my child.\nI would also like to visit the school.';
+const subject = visit ? 'School visit' : 'Enrolment enquiry';
 ---
-<form id="enquiry" class="flex flex-wrap overflow-hidden rounded-[28px] border border-line bg-white" data-whatsapp={site.whatsapp} data-email={site.email}>
+<form id="enquiry" class="flex flex-wrap overflow-hidden rounded-[28px] border border-line bg-white" data-whatsapp={site.whatsapp} data-email={site.email} data-visit={visit ? "yes" : undefined} data-subject={subject}>
   <div class="flex min-w-0 flex-[1.25_1_420px] flex-col gap-5 p-[clamp(24px,3.6vw,44px)] max-[480px]:basis-full">
-    <h2 class="text-[clamp(30px,3.2vw,40px)] leading-[1.06]">Tell us about your family</h2>
+    <h2 class="text-[clamp(30px,3.2vw,40px)] leading-[1.06]">{visit ? 'Choose a day' : 'Tell us about your family'}</h2>
     <div class="flex flex-col gap-[7px]"><label for="parent" class={label}>Your name</label><input id="parent" name="parent" type="text" autocomplete="name" maxlength="80" class={field} /></div>
+    {visit ? (
+      <>
+        <div class="flex flex-col gap-[7px]"><label for="age" class={label}>Your child’s age</label>
+        <select id="age" name="age" class={field}><option value="">Please choose</option>{[2, 3, 4, 5].map((n) => <option>{n} years</option>)}</select></div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div class="flex flex-col gap-[7px]"><label for="day" class={label}>Which day suits you?</label>
+            <select id="day" name="day" class={field}><option value="">Any weekday</option>{['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map((d) => <option>{d}</option>)}</select></div>
+          <div class="flex flex-col gap-[7px]"><label for="time" class={label}>What time of day?</label>
+            <select id="time" name="time" class={field}><option value="">Any time</option>{['Early morning', 'Mid-morning', 'Afternoon'].map((t) => <option>{t}</option>)}</select></div>
+        </div>
+        <div class="flex flex-col gap-[7px]"><label for="question" class={label}>Is there anything you would like to ask? <span class="font-normal text-muted">(optional)</span></label><input id="question" name="question" type="text" maxlength="200" class={field} /></div>
+      </>
+    ) : (
+      <>
     <div class="grid gap-5 sm:grid-cols-2">
       <div class="flex flex-col gap-[7px]"><label for="age" class={label}>Your child’s age</label>
         <select id="age" name="age" class={field}><option value="">Please choose</option>{[2, 3, 4, 5].map((n) => <option>{n} years</option>)}</select></div>
@@ -18,6 +36,8 @@ const start = 'Hello Evim Preschool!\nI would like to know more about enrolling 
     </div>
     <div class="flex flex-col gap-[7px]"><label for="start" class={label}>When would you like to start?</label><input id="start" name="start" type="text" maxlength="60" placeholder="For example, January 2027" class={field} /></div>
     <label for="visit" class="flex min-h-11 items-center gap-3 text-[17px] text-navy"><input id="visit" name="visit" type="checkbox" checked class="size-6 shrink-0 accent-green" />I would like to visit the school</label>
+      </>
+    )}
   </div>
   <div class="flex min-w-0 flex-[1_1_340px] flex-col justify-between gap-[18px] bg-mist p-[clamp(24px,3.6vw,44px)]">
     <div class="flex flex-col gap-3.5">
@@ -26,7 +46,7 @@ const start = 'Hello Evim Preschool!\nI would like to know more about enrolling 
     </div>
     <div class="flex flex-col gap-3.5">
       <Button id="send-whatsapp" href={`${whatsappUrl}?text=${encodeURIComponent(start)}`} external>Send on WhatsApp</Button>
-      <Button id="send-email" href={`mailto:${site.email}?subject=${encodeURIComponent('Enrolment enquiry')}&body=${encodeURIComponent(start)}`} variant="line">Send by email</Button>
+      <Button id="send-email" href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(start)}`} variant="line">Send by email</Button>
       <p class="text-[15px] leading-relaxed text-muted">This website does not store what you type. It only goes into the message you send us.</p>
     </div>
   </div>
@@ -43,14 +63,21 @@ const start = 'Hello Evim Preschool!\nI would like to know more about enrolling 
       const data = new FormData(form);
       const get = (key: string) => String(data.get(key) ?? '').trim();
       const lines = [`Hello Evim Preschool!${get('parent') ? ` My name is ${get('parent')}.` : ''}`];
-      lines.push(`I would like to know more about enrolling my child${get('age') ? ` (${get('age')})` : ''}.`);
+      if (form.dataset.visit) {
+        lines.push(`I would like to visit the school${get('age') ? `. My child is ${get('age')} old` : ''}.`);
+        if (get('day')) lines.push(`Day: ${get('day')}`);
+        if (get('time')) lines.push(`Time: ${get('time')}`);
+        if (get('question')) lines.push(`Question: ${get('question')}`);
+      } else {
+        lines.push(`I would like to know more about enrolling my child${get('age') ? ` (${get('age')})` : ''}.`);
+      }
       if (get('option')) lines.push(`Option: ${get('option')}`);
       if (get('start')) lines.push(`Start: ${get('start')}`);
       if (data.has('visit')) lines.push('I would also like to visit the school.');
       const message = lines.join('\n');
       preview.textContent = message;
       whatsapp.href = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(message)}`;
-      email.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Enrolment enquiry')}&body=${encodeURIComponent(message)}`;
+      email.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(form.dataset.subject!)}&body=${encodeURIComponent(message)}`;
     };
     form.addEventListener('input', update);
     form.addEventListener('submit', (e) => { e.preventDefault(); whatsapp.click(); });

@@ -70,6 +70,7 @@ Hazır 19 etkinlik `web/src/content/activities/`, PDF'leri `web/public/activitie
 
 | Ne | Dosya (`web/` içinde) |
 |---|---|
+| Ücretler | `src/data/fees.ts` ve `public/downloads/fee-structure.pdf`, ayrıca `faqs.ts` ve `programmes.ts` |
 | NPO ve EMIS numarası | `src/data/site.ts` |
 | Telefon, adres, saatler, duyuru | `src/data/site.ts` |
 | Haftalık menü | `src/data/menu.ts` |

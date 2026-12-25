@@ -2,16 +2,19 @@
 import BookFan from '../ui/BookFan.astro';
 import Button from '../ui/Button.astro';
 import Endorsements from './Endorsements.astro';
+// compact: onay kartları olmadan kısa hâli
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
 ---
 <div class="dots overflow-hidden rounded-[28px] bg-slate px-[clamp(20px,4.5vw,60px)] py-[clamp(36px,5vw,64px)] text-white">
   <div class="two items-center">
     <div class="flex flex-col items-start gap-5">
-      <h2 class="text-[clamp(40px,5.4vw,70px)] leading-[1.02] text-white">This is not just a book.</h2>
-      <p class="t-lead text-white">It is a maze to escape, a pattern to crack and a picture to finish. With the TÜZDER thinking skills series, children learn to focus, reason and solve problems: skills they will use for life.</p>
+      <h2 class="text-[clamp(40px,5.4vw,70px)] leading-[1.02] text-white">{compact ? 'Thinking skills' : 'This is not just a book.'}</h2>
+      <p class="t-lead text-white">{compact ? 'Mazes, patterns and drawing puzzles from the TÜZDER books help children to focus, reason and solve problems.' : 'It is a maze to escape, a pattern to crack and a picture to finish. With the TÜZDER thinking skills series, children learn to focus, reason and solve problems: skills they will use for life.'}</p>
       <ul class="flex flex-wrap gap-2.5 text-[17px] font-bold text-navy"><li class="rounded-full bg-sun px-5 py-2">Ages 4 and 5</li><li class="rounded-full bg-sun px-5 py-2">Twice a week</li></ul>
       <Button href="/thinking-skills" variant="white">Look inside and try a puzzle</Button>
     </div>
     <BookFan />
   </div>
-  <div class="mt-[clamp(28px,4vw,48px)]"><Endorsements /></div>
+  {!compact && <div class="mt-[clamp(28px,4vw,48px)]"><Endorsements short /></div>}
 </div>

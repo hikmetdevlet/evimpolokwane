@@ -6,6 +6,7 @@ import '@fontsource/dm-sans/700.css';
 import '@fontsource/dm-serif-display/400.css';
 import Seo from '../components/seo/Seo.astro';
 import Header from '../components/layout/Header.astro';
+import ContactBar from '../components/layout/ContactBar.astro';
 import Footer from '../components/layout/Footer.astro';
 import VisitBand from '../components/sections/VisitBand.astro';
 
@@ -30,11 +31,12 @@ const { title, description, image, noindex, type, jsonLd, visitBand = true, visi
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Seo title={title} description={description} image={image} noindex={noindex} type={type} jsonLd={jsonLd} />
   </head>
-  <body>
+  <body class="max-md:pb-[72px]">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-navy">Skip to content</a>
     <Header />
     <main id="main"><slot /></main>
     {visitBand && <VisitBand photo={visitPhoto} />}
     <Footer />
+    <ContactBar />
   </body>
 </html>
