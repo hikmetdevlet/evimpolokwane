@@ -1,0 +1,12 @@
+---
+interface Props { items: { title: string; text: string; color: string }[] }
+const { items } = Astro.props;
+---
+<div class="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-8">
+  {items.map(({ title, text, color }) => (
+    <div class="flex flex-col gap-2.5 border-t-4 pt-5" style={`border-color:${color}`}>
+      <h3 class="t-item">{title}</h3>
+      <p class="t-body">{text}</p>
+    </div>
+  ))}
+</div>

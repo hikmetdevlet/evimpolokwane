@@ -1,39 +1,39 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
-import Split from '../components/sections/Split.astro';
-import InfoGrid from '../components/sections/InfoGrid.astro';
-import CtaBand from '../components/sections/CtaBand.astro';
-
-const items = [
-  { title: 'Indoor play spaces', text: 'Calm, child-friendly rooms for learning and play. [Details – to be supplied.]' },
-  { title: 'Outdoor play areas', text: 'Fresh air and room to run. [Details and equipment – to be supplied.]' },
-  { title: 'Physical activities', text: 'Active play that builds strength, balance and coordination. [Activities – to be confirmed.]' },
-  { title: 'Creative play', text: 'Space to create, build and imagine. [Details – to be supplied.]' },
-  { title: 'Social interaction', text: 'Play that teaches children to share, take turns and make friends.' },
-    { title: 'Safe & secure', text: '[Safety practices – to be confirmed by the school.]' },
-  
-];
+import Safety from '../components/sections/Safety.astro';
+import PlayArea from '../components/art/PlayArea.astro';
+import Classroom from '../components/art/Classroom.astro';
+import Farming from '../components/art/Farming.astro';
+import Photo from '../components/ui/Photo.astro';
+import Todo from '../components/ui/Todo.astro';
 ---
-
 <BaseLayout
   title="Facilities"
-  description="Indoor and outdoor play areas, creative spaces and a kitchen and garden at Evim Preschool in Polokwane."
+  description="Indoor and outdoor play areas, our own kitchen, security cameras and a secure gate at Evim Preschool in Nirvana, Polokwane."
 >
-  <PageHeader
-    eyebrow="Facilities"
-    title="Room to Explore. Space to Grow."
-    lead="[Short introduction to the school's facilities – to be supplied.]"
-  />
+  <PageHeader title="Room to explore. Space to grow." lead="Indoor and outdoor play areas, a kitchen of our own, and a gate that keeps everyone safe."><PlayArea /></PageHeader>
 
-  <Split heading="Indoor spaces" photo="Photo – indoor classroom (parental consent required)">
-    <p>[Description of the indoor spaces – to be supplied by the school.]</p>
-  </Split>
+  <section class="gutter band">
+    <div class="wrap flex flex-col gap-[clamp(48px,7.5vw,96px)]">
+      <div class="two items-center">
+        <div class="flex flex-col gap-[18px]">
+          <h2 class="t-section">Indoors</h2>
+          <p class="t-body">Calm, child-friendly rooms for learning, creating, building and imagining.</p>
+          <Todo>Fotoğraf için src/assets/photos/indoor.jpg ekleyin (çocuksuz)</Todo>
+        </div>
+        <Photo name="indoor" alt="An indoor learning space at Evim Preschool"><div class="overflow-hidden rounded-3xl bg-butter px-6 pt-8"><Classroom /></div></Photo>
+      </div>
+      <div class="two items-center">
+        <Photo name="outdoor" alt="The outdoor play area at Evim Preschool"><div class="overflow-hidden rounded-3xl bg-[#BFE4F2]"><Farming /></div></Photo>
+        <div class="flex flex-col gap-[18px] max-md:order-first">
+          <h2 class="t-section">Outdoors</h2>
+          <p class="t-body">Fresh air and room to run. Active play builds strength, balance and coordination, and teaches children to share and take turns.</p>
+          <Todo>Fotoğraf için src/assets/photos/outdoor.jpg ekleyin (çocuksuz)</Todo>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <Split heading="Outdoor play" photo="Photo – outdoor play area" reverse>
-    <p>[Description of the outdoor play areas – to be supplied by the school.]</p>
-  </Split>
-
-  <InfoGrid heading="What children enjoy" items={items} />
-  <CtaBand />
+  <Safety><a href="/admissions" class="more text-green-dark">Come and see for yourself</a></Safety>
 </BaseLayout>

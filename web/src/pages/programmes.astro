@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Levels from '../components/sections/Levels.astro';
+import GamesPanel from '../components/sections/GamesPanel.astro';
+import Extras from '../components/sections/Extras.astro';
+import Classroom from '../components/art/Classroom.astro';
+import Todo from '../components/ui/Todo.astro';
+import { games, levels, options } from '../data/programmes';
+---
+<BaseLayout
+  title="Programmes"
+  description="Play Group, Grade RRR and Grade RR at Evim Preschool in Nirvana, Polokwane. Half day, full day and aftercare, with TÜZDER educational games, farming and gastronomy."
+>
+  <PageHeader title="A programme for every little learner." lead="Three levels, three ways to shape the day, and plenty to do with small hands." bg="bg-mint" ground="bg-[#B98345]">
+    <Classroom />
+  </PageHeader>
+
+  <section id="day" class="gutter band">
+    <div class="wrap">
+      <div class="mb-10 flex max-w-[760px] flex-col gap-3.5">
+        <h2 class="t-section">Choose the day that suits your family</h2>
+        <p class="t-body">Doors open at 7:00.</p>
+      </div>
+      <div class="flex flex-col gap-[30px]">
+        {options.map((o) => (
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1">
+              <h3 class="text-[30px] leading-[1.1]">{o.name}</h3>
+              <p class="text-lg font-bold text-navy">{o.time}</p>
+            </div>
+            <div aria-hidden="true" class="relative h-[34px] rounded-lg bg-mist"><div class:list={['absolute inset-y-0 rounded-lg', o.bar]} style={`left:${o.start}%;width:${o.width}%`}></div></div>
+          </div>
+        ))}
+      </div>
+      <div aria-hidden="true" class="flex justify-between pt-3 text-[15px] text-muted">{['7:00', '9:30', '12:00', '14:30', '17:00'].map((t) => <span>{t}</span>)}</div>
+    </div>
+  </section>
+
+  <section id="levels" class="gutter band bg-paper">
+    <div class="wrap">
+      <div class="mb-11 flex max-w-[760px] flex-col gap-3.5">
+        <h2 class="t-section">Our levels</h2>
+        <p class="t-body">Children join from age 2 and grow through three levels. Our sister school then continues to Grade 12.</p>
+      </div>
+      <Levels />
+      {!levels[0].ages && <div class="mt-7 max-w-[560px]"><Todo>Grupların yaşları: src/data/programmes.ts</Todo></div>}
+    </div>
+  </section>
+
+  <section class="gutter band">
+    <div class="wrap">
+      <div id="games"><GamesPanel>
+        {games.length > 0 ? (
+          <ul class="mt-2">{games.map((g) => <li class="border-t border-white/30 py-3"><strong>{g.name}</strong><br />{g.text}</li>)}</ul>
+        ) : <Todo>TÜZDER oyunlarının adları ve neyi geliştirdikleri: src/data/programmes.ts</Todo>}
+      </GamesPanel></div>
+      <h2 id="extras" class="t-section mb-7 mt-[clamp(44px,7vw,88px)]">Extra activities</h2>
+      <Extras />
+    </div>
+  </section>
+</BaseLayout>

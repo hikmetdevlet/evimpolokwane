@@ -1,39 +1,15 @@
-export interface DocumentItem {
-  id: string;
-  title: string;
-  description: string;
-  category: 'admissions' | 'fees' | 'policies';
-  // PDF'i web/public/downloads/ klasörüne koyun ve buraya yolunu yazın, örn. '/downloads/evim-application-form.pdf'
-  // Boş bırakılırsa kartta "Coming soon" görünür.
-  file?: string;
-}
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
-export const categories = [
-  { id: 'admissions', label: 'Admissions' },
-  { id: 'fees', label: 'Fees' },
-  { id: 'policies', label: 'Policies' },
-] as const;
-
-export const documents: DocumentItem[] = [
-  {
-    id: 'application-form',
-    title: 'Application Form',
-    description: '[Description – to be confirmed by the school]',
-    category: 'admissions',
-    file: undefined,
-  },
-  {
-    id: 'fee-schedule',
-    title: 'Fee Schedule',
-    description: '[Description – to be confirmed by the school]',
-    category: 'fees',
-    file: undefined,
-  },
-  {
-    id: 'code-of-conduct',
-    title: 'Code of Conduct',
-    description: '[Description – to be confirmed by the school]',
-    category: 'policies',
-    file: undefined,
-  },
+// PDF'i web/public/downloads/ klasörüne aşağıdaki adla koymanız yeterli:
+// indirme düğmesi kendiliğinden çıkar. Dosya yoksa "PDF coming soon" yazar.
+const list = [
+  { file: 'application-form.pdf', title: 'Application form', text: 'Everything we need to enrol your child.' },
+  { file: 'fee-structure.pdf', title: 'Fee structure', text: 'Quality early education, within reach. All fees in one document.' },
+  { file: 'code-of-conduct.pdf', title: 'Code of Conduct', text: 'How we work together as a school family.' },
 ];
+
+export const documents = list.map((d) => ({
+  ...d,
+  href: existsSync(join(process.cwd(), 'public', 'downloads', d.file)) ? `/downloads/${d.file}` : undefined,
+}));

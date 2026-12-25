@@ -1,0 +1,21 @@
+---
+import Button from '../ui/Button.astro';
+import SchoolPhoto from '../ui/SchoolPhoto.astro';
+import { mapUrl, site, whatsappUrl } from '../../data/site';
+interface Props { photo?: boolean }
+const { photo = true } = Astro.props;
+---
+<section class="gutter bg-green py-[clamp(40px,7vw,96px)] text-white">
+  <div class="wrap flex flex-wrap items-center gap-x-[clamp(32px,5vw,72px)] gap-y-9">
+    <div class="flex min-w-0 flex-[1_1_360px] flex-col gap-[22px]">
+      <h2 class="text-[clamp(38px,4.9vw,62px)] leading-[1.06] text-white">Come and see your child’s second home.</h2>
+      <p class="max-w-[32em] text-[19px] leading-relaxed">Tell us when suits you and we will show you around.</p>
+      <div class="flex flex-wrap gap-3.5">
+        <Button href="/admissions" variant="white">Book a school visit</Button>
+        <Button href={whatsappUrl} variant="white-line" external>WhatsApp us</Button>
+      </div>
+      <p class="t-small">{site.street}, {site.suburb}, {site.city}<br /><a href={mapUrl} target="_blank" rel="noopener" class="more">Open in Google Maps</a></p>
+    </div>
+    {photo && <div class="min-w-0 flex-[1.25_1_420px] max-[480px]:basis-full"><SchoolPhoto /></div>}
+  </div>
+</section>

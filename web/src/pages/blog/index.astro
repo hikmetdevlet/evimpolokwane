@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/ui/PostCard.astro';
+import { getPosts } from '../../lib/blog';
+const posts = await getPosts();
+---
+<BaseLayout
+  title="Blog"
+  description="Ideas for parents of young children from Evim Preschool in Polokwane: good manners, healthy food, play and life at our school."
+  noindex={posts.length === 0}
+>
+  <section class="gutter band">
+    <div class="wrap">
+      <div class="mb-[clamp(36px,5vw,64px)] flex max-w-[800px] flex-col gap-5">
+        <h1 class="t-page">Notes from home.</h1>
+        <p class="t-lead">Good manners, good food and play: small ideas from Evim for families with young children.</p>
+      </div>
+      {posts.length > 0 ? (
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-x-8 gap-y-14">{posts.map((post, i) => <PostCard post={post} index={i} />)}</div>
+      ) : <p class="t-body">Our first post is on its way.</p>}
+    </div>
+  </section>
+</BaseLayout>

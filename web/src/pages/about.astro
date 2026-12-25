@@ -1,41 +1,65 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
-import Split from '../components/sections/Split.astro';
-import InfoGrid from '../components/sections/InfoGrid.astro';
-import CtaBand from '../components/sections/CtaBand.astro';
-
-
-
-const team = [1, 2, 3].map(() => ({
-  title: '[Name]',
-  text: '[Role and qualifications – to be supplied by the school]',
-}));
+import ThreePoints from '../components/sections/ThreePoints.astro';
+import House from '../components/art/House.astro';
+import SchoolPhoto from '../components/ui/SchoolPhoto.astro';
+import Todo from '../components/ui/Todo.astro';
+import { getPhoto } from '../lib/photos';
+import { team } from '../data/team';
 ---
-
 <BaseLayout
   title="About Us"
-  description="About Evim Preschool in Polokwane: our story, our values-based education, our educational approach and our caring educators."
+  description="Evim means “my home” in Turkish. Meet Evim Preschool in Nirvana, Polokwane: nearly ten years of values, good food and play for children aged 2 to 5."
+  visitPhoto={false}
 >
-  <PageHeader
-    eyebrow="About us"
-    title="My Home of Learning."
-    lead="Evim Preschool is a warm early learning environment in Polokwane where children learn through values, healthy meals and play. Our own Values Education programme, TÜZDER educational games and time to play indoors and outdoors help every child feel known and encouraged."
-  />
+  <PageHeader title="Evim means “my home”." lead="The word is Turkish. We want every child who walks through our door to feel exactly that.">
+    <div class="mx-auto max-w-[660px]"><House /></div>
+  </PageHeader>
 
-  <Split heading="Our story" photo="Photo – the school">
-    <p>[The story of Evim Preschool – to be supplied by the school.]</p>
-  </Split>
+  <section class="gutter band">
+    <div class="wrap two items-center">
+      <div class="flex flex-col gap-[18px]">
+        <h2 class="t-section">Our story</h2>
+        <p class="t-body">For nearly ten years, Evim Preschool has welcomed children aged 2 to 5 in Polokwane. Today we are in Nirvana, and our sister school carries on to Grade 12.</p>
+        <Todo>Okulu kim, neden kurdu? İki üç cümle: src/pages/about.astro</Todo>
+      </div>
+      <SchoolPhoto />
+    </div>
+  </section>
 
-  <Split id="values" heading="Values Education" photo="Image – from our Values Education book">
-    <p>[Short summary of our Values Education curriculum – to be supplied.]</p>
-    <p><a href="/values-education" class="font-bold text-green hover:underline">Read about Values Education →</a></p>
-  </Split>
-  <Split id="approach" heading="Our educational approach" photo="Photo – learning in the classroom" reverse>
-    <p>[Describe the educational approach – to be supplied by the school.]</p>
-  </Split>
+  <section class="gutter band bg-paper">
+    <div class="wrap">
+      <h2 class="t-section mb-10">What makes a good day</h2>
+      <ThreePoints items={[
+        { title: 'Good manners', text: 'Our own Values Education programme teaches respect, kindness, sharing, honesty and care.', color: '#D2231A' },
+        { title: 'Good food', text: 'Four meals a day, cooked at school on a dietitian-approved menu.', color: '#F5B82E' },
+        { title: 'Good play', text: 'TÜZDER educational games, indoor and outdoor play, farming, gastronomy and messy play.', color: '#38B8C0' },
+      ]} />
+    </div>
+  </section>
 
-  <InfoGrid id="team" heading="Caring Educators. Inspiring Young Minds." items={team} />
-
-  <CtaBand />
+  {(team.length > 0 || import.meta.env.DEV) && (
+    <section id="team" class="gutter band">
+      <div class="wrap">
+        <div class="mb-10 flex max-w-[760px] flex-col gap-3.5">
+          <h2 class="t-section">The people who care for your child</h2>
+          <p class="t-body">One teacher for every 15 children.</p>
+          {team.length === 0 && <Todo>Öğretmenler: src/data/team.ts. Liste boşken bu bölüm canlı sitede görünmez.</Todo>}
+        </div>
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] gap-7">
+          {team.map((t) => {
+            const photo = t.photo ? getPhoto(t.photo) : undefined;
+            return (
+              <div class="flex flex-col gap-3.5">
+                {photo && <Image src={photo} alt={t.name} widths={[300, 600]} sizes="280px" class="aspect-[4/5] w-full rounded-[20px] object-cover" />}
+                <div><h3 class="text-[27px] leading-[1.15]">{t.name}</h3><p class="text-base text-muted">{t.role}</p></div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )}
 </BaseLayout>

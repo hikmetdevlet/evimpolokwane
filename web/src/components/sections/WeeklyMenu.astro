@@ -1,87 +1,48 @@
 ---
-import Button from '../ui/Button.astro';
-import { menu, mealTimes } from '../../data/menu';
+import { mealTimes, menu } from '../../data/menu';
 ---
-<div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8" data-menu-tabs>
-  <div role="tablist" aria-label="Choose menu week" class="hidden gap-2" data-tablist>
-    {menu.weeks.map((week, w) => (
-      <button
-        type="button"
-        role="tab"
-        id={`menu-tab-${w}`}
-        aria-controls={`menu-panel-${w}`}
-        aria-selected={w === 0 ? 'true' : 'false'}
-        tabindex={w === 0 ? 0 : -1}
-        data-tab
-        class="rounded-full border border-line bg-white px-5 py-2 text-sm font-bold text-navy transition hover:border-green aria-selected:border-green aria-selected:bg-green aria-selected:text-white"
-      >
-        {week.title}
-      </button>
+<section id="menu" class="gutter band">
+  <div class="wrap">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-5">
+      <h2 class="t-section">The menu</h2>
+      <div id="week-switch" role="group" aria-label="Menu week" hidden class="flex rounded-full bg-mist p-1">
+        {menu.weeks.map((w, i) => <button type="button" data-show={i} aria-pressed={i === 0 ? 'true' : 'false'} class="min-h-11 rounded-full px-5 py-2 text-[15px] font-bold text-navy aria-pressed:bg-navy aria-pressed:text-white">{w.title}</button>)}
+      </div>
+    </div>
+    <!-- JavaScript kapalıysa iki hafta alt alta görünür -->
+    {menu.weeks.map((w) => (
+      <div data-week-panel>
+        <h3 data-week-title class="mb-4 mt-10 text-3xl">{w.title}</h3>
+        {w.days.map((d) => (
+          <article class="flex flex-wrap gap-x-8 gap-y-4 border-t border-rule py-[26px]">
+            <h4 class="flex-[1_1_180px] font-serif text-[34px] leading-none text-navy">{d.day}</h4>
+            <dl class="grid min-w-0 flex-[5_1_560px] grid-cols-[repeat(auto-fit,minmax(min(150px,100%),1fr))] gap-x-6 gap-y-[18px] max-[620px]:basis-full">
+              {mealTimes.map((time, i) => (
+                <div>
+                  <dt class="mb-0.5 text-sm font-bold text-teal-dark">{time}</dt>
+                  <dd class="text-[17px] leading-[1.4]">{d.items[i]}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </div>
     ))}
   </div>
-
-  <div class="mt-0 space-y-12 [&:has([data-tablist]:not(.hidden))]:mt-6">
-    {menu.weeks.map((week, w) => (
-      <section
-        role="tabpanel"
-        id={`menu-panel-${w}`}
-        aria-labelledby={`menu-tab-${w}`}
-        data-panel
-      >
-        <h3 class="font-serif text-2xl text-navy" data-panel-title>{week.title}</h3>
-        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[repeat(5,minmax(0,1fr))]">
-          {week.days.map((d) => (
-            <article class="rounded-2xl border border-line bg-white p-5">
-              <h4 class="font-serif text-lg text-navy">{d.day}</h4>
-              <dl class="mt-3 space-y-3 text-sm">
-                {mealTimes.map((time, i) => (
-                  <div>
-                    <dt class="text-xs font-bold uppercase tracking-wide text-logo-teal-dark">{time}</dt>
-                    <dd class="text-ink">{d.items[i]}</dd>
-                  </div>
-                ))}
-              </dl>
-            </article>
-          ))}
-        </div>
-      </section>
-    ))}
-  </div>
-
-  {menu.pdf && (
-    <div class="mt-8"><Button href={menu.pdf} download>Download the menu</Button></div>
-  )}
-</div>
+</section>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-menu-tabs]').forEach((root) => {
-    const list = root.querySelector<HTMLElement>('[data-tablist]');
-    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tab]'));
-    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
-    if (!list || tabs.length === 0) return;
-
-    list.classList.remove('hidden');
-    list.classList.add('flex');
-    root.querySelectorAll('[data-panel-title]').forEach((t) => t.classList.add('sr-only'));
-
-    function select(index: number, focus = false) {
-      tabs.forEach((tab, i) => {
-        const on = i === index;
-        tab.setAttribute('aria-selected', on ? 'true' : 'false');
-        tab.tabIndex = on ? 0 : -1;
-        panels[i].hidden = !on;
-        if (on && focus) tab.focus();
-      });
-    }
-
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(i));
-      tab.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') select((i + 1) % tabs.length, true);
-        if (e.key === 'ArrowLeft') select((i - 1 + tabs.length) % tabs.length, true);
-      });
-    });
-
-    select(0);
-  });
+  const bar = document.getElementById('week-switch');
+  const panels = document.querySelectorAll<HTMLElement>('[data-week-panel]');
+  if (bar) {
+    const buttons = bar.querySelectorAll<HTMLButtonElement>('[data-show]');
+    const show = (n: number) => {
+      panels.forEach((p, i) => (p.hidden = i !== n));
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+    };
+    document.querySelectorAll('[data-week-title]').forEach((t) => t.classList.add('sr-only'));
+    buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    bar.hidden = false;
+    show(0);
+  }
 </script>

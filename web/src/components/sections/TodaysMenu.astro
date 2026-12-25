@@ -1,0 +1,63 @@
+---
+import DishSprite from '../art/DishSprite.astro';
+import Dish from '../ui/Dish.astro';
+import { dishFor, mealTimes, menu } from '../../data/menu';
+
+const first = menu.weeks[0].days[0].items;
+const data = menu.weeks.map((w) => w.days.map((d) => d.items.map((what) => ({ what, dish: dishFor(what) }))));
+const pill = 'min-h-11 rounded-full px-3 py-2 text-[15px] font-bold text-navy aria-pressed:bg-navy aria-pressed:text-white';
+---
+<section class="gutter band bg-butter">
+  <div class="wrap" id="todays-menu">
+    <DishSprite />
+    <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+      <div class="flex min-w-0 flex-[1_1_440px] flex-col gap-4 max-[480px]:basis-full">
+        <h2 class="t-section">What’s cooking?</h2>
+        <p class="t-body max-w-[32em]">Everything is made in our own kitchen, on a menu approved by a dietitian. Pick a day.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <div role="group" aria-label="Menu week" class="flex rounded-full bg-white p-1">
+          {menu.weeks.map((w, i) => <button type="button" data-week={i} aria-pressed={i === 0 ? 'true' : 'false'} class={`${pill} px-5`}>{w.title}</button>)}
+        </div>
+        <div role="group" aria-label="Day" class="flex rounded-full bg-white p-1">
+          {menu.weeks[0].days.map((d, i) => <button type="button" data-day={i} aria-label={d.day} aria-pressed={i === 0 ? 'true' : 'false'} class={`${pill} min-w-[50px]`}>{d.day.slice(0, 3)}</button>)}
+        </div>
+      </div>
+    </div>
+    <div aria-live="polite" class="mt-[clamp(36px,4vw,56px)] grid grid-cols-[repeat(auto-fit,minmax(min(150px,100%),1fr))] gap-x-5 gap-y-9">
+      {first.map((what, i) => (
+        <div data-meal class="flex flex-col items-center gap-3.5 text-center">
+          <div class="aspect-square w-[min(190px,62%)]"><Dish kind={dishFor(what)} /></div>
+          <p class="text-[15px] font-bold text-green-dark">{mealTimes[i]}</p>
+          <p data-what class="font-serif text-[23px] leading-[1.2] text-navy">{what}</p>
+        </div>
+      ))}
+    </div>
+    <div class="mt-11 flex"><a href="/meals" class="more text-green-dark">See both weeks in full</a></div>
+    <script type="application/json" id="menu-data" is:inline set:html={JSON.stringify(data)} />
+  </div>
+</section>
+
+<script>
+  const root = document.getElementById('todays-menu');
+  const json = document.getElementById('menu-data');
+  if (root && json) {
+    const menu: { what: string; dish: string }[][][] = JSON.parse(json.textContent ?? '[]');
+    const meals = root.querySelectorAll<HTMLElement>('[data-meal]');
+    let week = 0;
+    // Bugünün menüsüyle açılır; hafta sonu pazartesiyi (cumartesi cumayı) gösterir.
+    let day = Math.min(Math.max(new Date().getDay() - 1, 0), 4);
+
+    const show = () => {
+      menu[week][day].forEach((m, i) => {
+        meals[i].querySelector('[data-what]')!.textContent = m.what;
+        meals[i].querySelector('use')!.setAttribute('href', `#dish-${m.dish}`);
+      });
+      root.querySelectorAll<HTMLElement>('[data-week]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.week) === week)));
+      root.querySelectorAll<HTMLElement>('[data-day]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.day) === day)));
+    };
+    root.querySelectorAll<HTMLElement>('[data-week]').forEach((b) => b.addEventListener('click', () => { week = Number(b.dataset.week); show(); }));
+    root.querySelectorAll<HTMLElement>('[data-day]').forEach((b) => b.addEventListener('click', () => { day = Number(b.dataset.day); show(); }));
+    show();
+  }
+</script>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import House from '../components/art/House.astro';
+---
+<BaseLayout title="Page not found" description="This page could not be found." noindex visitBand={false}>
+  <section class="gutter bg-sky pt-[clamp(40px,6vw,72px)]">
+    <div class="wrap two items-end">
+      <div class="flex flex-col items-start gap-6 self-center pb-10">
+        <h1 class="t-page">Nobody lives in this room.</h1>
+        <p class="t-lead">The page you were looking for has moved or never existed.</p>
+        <Button href="/">Back to the front door</Button>
+      </div>
+      <House />
+    </div>
+  </section>
+  <div aria-hidden="true" class="h-5 bg-green"></div>
+</BaseLayout>

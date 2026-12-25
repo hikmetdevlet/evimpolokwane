@@ -1,8 +1,7 @@
+// Menüyü buradan değiştirin. Sıra: kahvaltı, kuşluk, öğle, ikindi.
 export const mealTimes = ['Breakfast', 'Morning snack', 'Lunch', 'Afternoon snack'] as const;
 
 export const menu = {
-  // Add a downloadable menu file later, e.g. '/downloads/evim-weekly-menu.pdf'
-  pdf: undefined as string | undefined,
   weeks: [
     {
       title: 'Week 1',
@@ -26,3 +25,19 @@ export const menu = {
     },
   ],
 };
+
+// Yemeğin adına bakıp ona uygun tabak çizimini seçer.
+const dishes: [string, RegExp][] = [
+  ['fish', /fish|pilchard/i],
+  ['pasta', /pasta|spaghetti/i],
+  ['egg', /^(toast with egg|scrambled)/i],
+  ['muffin', /muffin|pancake/i],
+  ['stew', /stew with (bread|samp)|curry/i],
+  ['rice', /rice/i],
+  ['sticks', /sticks/i],
+  ['crackers', /cracker|cheese$/i],
+  ['toast', /toast|bread/i],
+  ['porridge', /oats|porridge/i],
+  ['fruit', /^(fruit|apple|seasonal)/i],
+];
+export const dishFor = (meal: string) => dishes.find(([, test]) => test.test(meal))?.[0] ?? 'yoghurt';

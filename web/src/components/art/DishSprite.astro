@@ -1,0 +1,216 @@
+---
+// Bütün tabak çizimleri bir kez burada durur; Dish.astro bunları <use> ile çağırır.
+---
+<svg aria-hidden="true" width="0" height="0" class="absolute">
+  <symbol id="dish-porridge" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="92" fill="#CFE3F1" />
+  <circle cx="100" cy="100" r="78" fill="#FFFFFF" />
+  <circle cx="100" cy="100" r="64" fill="#F3E3C3" />
+  <ellipse cx="70" cy="120" rx="6" ry="3.6" fill="#D9BC86" transform="rotate(20 70 120)" />
+  <ellipse cx="92" cy="136" rx="6" ry="3.6" fill="#D9BC86" transform="rotate(70 92 136)" />
+  <ellipse cx="118" cy="132" rx="6" ry="3.6" fill="#D9BC86" transform="rotate(-20 118 132)" />
+  <ellipse cx="60" cy="96" rx="6" ry="3.6" fill="#D9BC86" transform="rotate(60 60 96)" />
+  <ellipse cx="134" cy="112" rx="6" ry="3.6" fill="#D9BC86" transform="rotate(30 134 112)" />
+  <ellipse cx="84" cy="66" rx="6" ry="3.6" fill="#D9BC86" transform="rotate(-30 84 66)" />
+  <ellipse cx="108" cy="144" rx="6" ry="3.6" fill="#D9BC86" transform="rotate(10 108 144)" />
+  <circle cx="82" cy="92" r="15" fill="#FBE2A0" stroke="#F0CF62" stroke-width="3" />
+  <circle cx="79" cy="92" r="1.6" fill="#B98345" />
+  <circle cx="85" cy="92" r="1.6" fill="#B98345" />
+  <circle cx="108" cy="82" r="15" fill="#FBE2A0" stroke="#F0CF62" stroke-width="3" />
+  <circle cx="105" cy="82" r="1.6" fill="#B98345" />
+  <circle cx="111" cy="82" r="1.6" fill="#B98345" />
+  <circle cx="116" cy="106" r="15" fill="#FBE2A0" stroke="#F0CF62" stroke-width="3" />
+  <circle cx="113" cy="106" r="1.6" fill="#B98345" />
+  <circle cx="119" cy="106" r="1.6" fill="#B98345" /></symbol>
+  <symbol id="dish-toast" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="92" fill="#FFFFFF" stroke="#D3E2EE" stroke-width="2" />
+  <circle cx="100" cy="100" r="68" fill="none" stroke="#D3E2EE" stroke-width="2" />
+  <g transform="translate(84 92) rotate(-14)">
+  <path d="M-30 30 V-8 Q-42 -14 -36 -26 Q-28 -36 0 -36 Q28 -36 36 -26 Q42 -14 30 -8 V30 Q30 36 24 36 H-24 Q-30 36 -30 30Z" fill="#B98345" />
+  <path d="M-23 27 V-10 Q-33 -15 -28 -23 Q-22 -29 0 -29 Q22 -29 28 -23 Q33 -15 23 -10 V27 Q23 29 20 29 H-20 Q-23 29 -23 27Z" fill="#F3D9A8" /></g>
+  <g transform="translate(118 112) rotate(12)">
+  <path d="M-30 30 V-8 Q-42 -14 -36 -26 Q-28 -36 0 -36 Q28 -36 36 -26 Q42 -14 30 -8 V30 Q30 36 24 36 H-24 Q-30 36 -30 30Z" fill="#B98345" />
+  <path d="M-23 27 V-10 Q-33 -15 -28 -23 Q-22 -29 0 -29 Q22 -29 28 -23 Q33 -15 23 -10 V27 Q23 29 20 29 H-20 Q-23 29 -23 27Z" fill="#F3D9A8" /></g></symbol>
+  <symbol id="dish-muffin" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="92" fill="#FFFFFF" stroke="#D3E2EE" stroke-width="2" />
+  <circle cx="100" cy="100" r="68" fill="none" stroke="#D3E2EE" stroke-width="2" />
+  <g transform="translate(78 88) scale(1.05)">
+  <path d="M-22 4 H22 L16 32 H-16Z" fill="#E58E7D" />
+  <path d="M-9 8 L-7 28 M0 8 V28 M9 8 L7 28" fill="none" stroke="#C9705F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M-28 6 Q-32 -24 0 -26 Q32 -24 28 6 Q14 12 0 7 Q-14 12 -28 6Z" fill="#D9A566" />
+  <circle cx="-9" cy="-10" r="3.4" fill="#B98345" />
+  <circle cx="7" cy="-14" r="3.4" fill="#B98345" />
+  <circle cx="14" cy="-2" r="3" fill="#B98345" /></g>
+  <g transform="translate(122 112) scale(1.05)">
+  <path d="M-22 4 H22 L16 32 H-16Z" fill="#E58E7D" />
+  <path d="M-9 8 L-7 28 M0 8 V28 M9 8 L7 28" fill="none" stroke="#C9705F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M-28 6 Q-32 -24 0 -26 Q32 -24 28 6 Q14 12 0 7 Q-14 12 -28 6Z" fill="#D9A566" />
+  <circle cx="-9" cy="-10" r="3.4" fill="#B98345" />
+  <circle cx="7" cy="-14" r="3.4" fill="#B98345" />
+  <circle cx="14" cy="-2" r="3" fill="#B98345" /></g></symbol>
+  <symbol id="dish-yoghurt" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="92" fill="#F7D7D0" />
+  <circle cx="100" cy="100" r="76" fill="#FFFFFF" />
+  <circle cx="100" cy="100" r="62" fill="#FBFDFF" stroke="#D3E2EE" stroke-width="2" />
+  <path d="M62 100 Q80 70 104 88 T140 96" fill="none" stroke="#E4F0F8" stroke-width="9" stroke-linecap="round" />
+  <circle cx="84" cy="112" r="12" fill="#D2231A" />
+  <circle cx="81" cy="109" r="3" fill="#EE7C74" />
+  <circle cx="106" cy="122" r="12" fill="#D2231A" />
+  <circle cx="103" cy="119" r="3" fill="#EE7C74" />
+  <circle cx="122" cy="104" r="12" fill="#D2231A" />
+  <circle cx="119" cy="101" r="3" fill="#EE7C74" />
+  <circle cx="98" cy="98" r="8" fill="#3B4C8F" />
+  <circle cx="74" cy="94" r="8" fill="#3B4C8F" />
+  <circle cx="112" cy="80" r="8" fill="#3B4C8F" /></symbol>
+  <symbol id="dish-fruit" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="92" fill="#FFFFFF" stroke="#D3E2EE" stroke-width="2" />
+  <circle cx="100" cy="100" r="66" fill="none" stroke="#D3E2EE" stroke-width="2" />
+  <g transform="translate(100 100) rotate(0)">
+  <path d="M14 -52 Q42 -26 14 6 Q4 -22 14 -52Z" fill="#F7F1DC" />
+  <path d="M14 -52 Q42 -26 14 6" fill="none" stroke="#D2231A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <g transform="translate(100 100) rotate(72)">
+  <path d="M14 -52 Q42 -26 14 6 Q4 -22 14 -52Z" fill="#F7F1DC" />
+  <path d="M14 -52 Q42 -26 14 6" fill="none" stroke="#D2231A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <g transform="translate(100 100) rotate(144)">
+  <path d="M14 -52 Q42 -26 14 6 Q4 -22 14 -52Z" fill="#F7F1DC" />
+  <path d="M14 -52 Q42 -26 14 6" fill="none" stroke="#D2231A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <g transform="translate(100 100) rotate(216)">
+  <path d="M14 -52 Q42 -26 14 6 Q4 -22 14 -52Z" fill="#F7F1DC" />
+  <path d="M14 -52 Q42 -26 14 6" fill="none" stroke="#D2231A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <g transform="translate(100 100) rotate(288)">
+  <path d="M14 -52 Q42 -26 14 6 Q4 -22 14 -52Z" fill="#F7F1DC" />
+  <path d="M14 -52 Q42 -26 14 6" fill="none" stroke="#D2231A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <circle cx="100" cy="100" r="15" fill="#F5B82E" /></symbol>
+  <symbol id="dish-crackers" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="92" fill="#FFFFFF" stroke="#D3E2EE" stroke-width="2" />
+  <circle cx="100" cy="100" r="68" fill="none" stroke="#D3E2EE" stroke-width="2" />
+  <g transform="translate(78 78) rotate(-12)">
+  <rect x="-19" y="-19" width="38" height="38" rx="6" fill="#D9A566" />
+  <circle cx="-9" cy="-9" r="2" fill="#B98345" />
+  <circle cx="-9" cy="0" r="2" fill="#B98345" />
+  <circle cx="-9" cy="9" r="2" fill="#B98345" />
+  <circle cx="0" cy="-9" r="2" fill="#B98345" />
+  <circle cx="0" cy="0" r="2" fill="#B98345" />
+  <circle cx="0" cy="9" r="2" fill="#B98345" />
+  <circle cx="9" cy="-9" r="2" fill="#B98345" />
+  <circle cx="9" cy="0" r="2" fill="#B98345" />
+  <circle cx="9" cy="9" r="2" fill="#B98345" /></g>
+  <g transform="translate(118 72) rotate(14)">
+  <rect x="-19" y="-19" width="38" height="38" rx="6" fill="#D9A566" />
+  <circle cx="-9" cy="-9" r="2" fill="#B98345" />
+  <circle cx="-9" cy="0" r="2" fill="#B98345" />
+  <circle cx="-9" cy="9" r="2" fill="#B98345" />
+  <circle cx="0" cy="-9" r="2" fill="#B98345" />
+  <circle cx="0" cy="0" r="2" fill="#B98345" />
+  <circle cx="0" cy="9" r="2" fill="#B98345" />
+  <circle cx="9" cy="-9" r="2" fill="#B98345" />
+  <circle cx="9" cy="0" r="2" fill="#B98345" />
+  <circle cx="9" cy="9" r="2" fill="#B98345" /></g>
+  <g transform="translate(74 122) rotate(10)">
+  <rect x="-19" y="-19" width="38" height="38" rx="6" fill="#D9A566" />
+  <circle cx="-9" cy="-9" r="2" fill="#B98345" />
+  <circle cx="-9" cy="0" r="2" fill="#B98345" />
+  <circle cx="-9" cy="9" r="2" fill="#B98345" />
+  <circle cx="0" cy="-9" r="2" fill="#B98345" />
+  <circle cx="0" cy="0" r="2" fill="#B98345" />
+  <circle cx="0" cy="9" r="2" fill="#B98345" />
+  <circle cx="9" cy="-9" r="2" fill="#B98345" />
+  <circle cx="9" cy="0" r="2" fill="#B98345" />
+  <circle cx="9" cy="9" r="2" fill="#B98345" /></g>
+  <g transform="translate(122 120) rotate(-8)">
+  <path d="M-26 16 L22 -20 Q30 -4 26 16Z" fill="#F5B82E" />
+  <circle cx="6" cy="6" r="4" fill="#E09F1C" />
+  <circle cx="16" cy="-6" r="3" fill="#E09F1C" /></g></symbol>
+  <symbol id="dish-sticks" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="92" fill="#FFFFFF" stroke="#D3E2EE" stroke-width="2" />
+  <circle cx="100" cy="100" r="68" fill="none" stroke="#D3E2EE" stroke-width="2" />
+  <circle cx="100" cy="122" r="30" fill="#E4F0F8" />
+  <circle cx="100" cy="122" r="23" fill="#EAD2A0" />
+  <path d="M92 122 Q100 114 108 122" fill="none" stroke="#D3B577" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <g transform="translate(100 100) rotate(-52)">
+  <rect x="-5" y="-62" width="10" height="46" rx="4" fill="#E8772E" /></g>
+  <g transform="translate(100 100) rotate(-34)">
+  <rect x="-5" y="-62" width="10" height="46" rx="4" fill="#4FA779" /></g>
+  <g transform="translate(100 100) rotate(-16)">
+  <rect x="-5" y="-62" width="10" height="46" rx="4" fill="#E8772E" /></g>
+  <g transform="translate(100 100) rotate(2)">
+  <rect x="-5" y="-62" width="10" height="46" rx="4" fill="#8CCBA4" /></g>
+  <g transform="translate(100 100) rotate(20)">
+  <rect x="-5" y="-62" width="10" height="46" rx="4" fill="#E8772E" /></g>
+  <g transform="translate(100 100) rotate(38)">
+  <rect x="-5" y="-62" width="10" height="46" rx="4" fill="#4FA779" /></g>
+  <g transform="translate(100 100) rotate(56)">
+  <rect x="-5" y="-62" width="10" height="46" rx="4" fill="#E8772E" /></g></symbol>
+  <symbol id="dish-rice" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="92" fill="#FFFFFF" stroke="#D3E2EE" stroke-width="2" />
+  <circle cx="100" cy="100" r="66" fill="none" stroke="#D3E2EE" stroke-width="2" />
+  <path d="M100 100 L100 38 A62 62 0 0 1 154 131Z" fill="#EAD9B4" />
+  <path d="M100 100 L154 131 A62 62 0 0 1 46 131Z" fill="#C4522F" />
+  <path d="M100 100 L46 131 A62 62 0 0 1 100 38Z" fill="#4FA779" />
+  <circle cx="72" cy="74" r="5.5" fill="#8CCBA4" />
+  <circle cx="86" cy="60" r="5.5" fill="#8CCBA4" />
+  <circle cx="66" cy="96" r="5.5" fill="#8CCBA4" />
+  <circle cx="84" cy="86" r="5.5" fill="#8CCBA4" />
+  <circle cx="58" cy="112" r="5.5" fill="#8CCBA4" />
+  <circle cx="80" cy="134" r="6.5" fill="#E8772E" />
+  <circle cx="104" cy="146" r="6.5" fill="#E8772E" />
+  <circle cx="122" cy="132" r="6.5" fill="#E8772E" />
+  <circle cx="100" cy="122" r="6.5" fill="#E8772E" />
+  <ellipse cx="118" cy="66" rx="5" ry="2.6" fill="#FFFFFF" transform="rotate(20 118 66)" />
+  <ellipse cx="130" cy="86" rx="5" ry="2.6" fill="#FFFFFF" transform="rotate(60 130 86)" />
+  <ellipse cx="116" cy="90" rx="5" ry="2.6" fill="#FFFFFF" transform="rotate(-20 116 90)" />
+  <ellipse cx="136" cy="106" rx="5" ry="2.6" fill="#FFFFFF" transform="rotate(10 136 106)" />
+  <ellipse cx="124" cy="110" rx="5" ry="2.6" fill="#FFFFFF" transform="rotate(50 124 110)" />
+  <ellipse cx="110" cy="52" rx="5" ry="2.6" fill="#FFFFFF" transform="rotate(70 110 52)" /></symbol>
+  <symbol id="dish-stew" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="92" fill="#38B8C0" />
+  <circle cx="100" cy="100" r="78" fill="#FFFFFF" />
+  <circle cx="100" cy="100" r="65" fill="#C4522F" />
+  <circle cx="74" cy="84" r="9" fill="#E8772E" />
+  <circle cx="118" cy="74" r="9" fill="#E8772E" />
+  <circle cx="102" cy="124" r="9" fill="#E8772E" />
+  <circle cx="136" cy="108" r="9" fill="#E8772E" />
+  <circle cx="92" cy="72" r="6" fill="#7DB343" />
+  <circle cx="128" cy="130" r="6" fill="#7DB343" />
+  <circle cx="66" cy="112" r="6" fill="#7DB343" />
+  <circle cx="110" cy="98" r="6" fill="#7DB343" />
+  <ellipse cx="90" cy="104" rx="10" ry="7" fill="#7A2F1C" transform="rotate(30 90 104)" />
+  <ellipse cx="120" cy="92" rx="10" ry="7" fill="#7A2F1C" transform="rotate(-20 120 92)" />
+  <ellipse cx="82" cy="130" rx="10" ry="7" fill="#7A2F1C" transform="rotate(10 82 130)" />
+  <ellipse cx="134" cy="84" rx="10" ry="7" fill="#7A2F1C" transform="rotate(60 134 84)" /></symbol>
+  <symbol id="dish-pasta" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="92" fill="#FFFFFF" stroke="#D3E2EE" stroke-width="2" />
+  <circle cx="100" cy="100" r="68" fill="none" stroke="#D3E2EE" stroke-width="2" />
+  <path d="M52 104 Q76 60 104 92 T150 92" fill="none" stroke="#F0CF62" stroke-width="7" stroke-linecap="round" />
+  <path d="M58 122 Q90 86 112 118 T146 110" fill="none" stroke="#F0CF62" stroke-width="7" stroke-linecap="round" />
+  <path d="M66 78 Q100 58 134 76" fill="none" stroke="#F0CF62" stroke-width="7" stroke-linecap="round" />
+  <path d="M72 136 Q100 116 130 134" fill="none" stroke="#F0CF62" stroke-width="7" stroke-linecap="round" />
+  <circle cx="100" cy="100" r="24" fill="#D2231A" />
+  <circle cx="92" cy="94" r="6" fill="#8F2A1D" />
+  <circle cx="108" cy="104" r="6" fill="#8F2A1D" />
+  <circle cx="120" cy="80" r="5" fill="#087A59" />
+  <circle cx="80" cy="118" r="5" fill="#087A59" /></symbol>
+  <symbol id="dish-fish" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="92" fill="#FFFFFF" stroke="#D3E2EE" stroke-width="2" />
+  <circle cx="100" cy="100" r="68" fill="none" stroke="#D3E2EE" stroke-width="2" />
+  <g transform="translate(94 92) rotate(-10)">
+  <path d="M-46 0 Q-14 -32 28 -2 L52 -20 V22 L28 4 Q-14 32 -46 0Z" fill="#167C85" />
+  <path d="M-46 0 Q-14 -32 -8 -18 Q-2 0 -8 18 Q-14 32 -46 0Z" fill="#5FA9B4" />
+  <circle cx="-28" cy="-4" r="4" fill="#202033" /></g>
+  <circle cx="84" cy="140" r="9" fill="#4FA779" />
+  <circle cx="98" cy="146" r="9" fill="#4FA779" />
+  <circle cx="92" cy="132" r="9" fill="#4FA779" />
+  <ellipse cx="126" cy="134" rx="18" ry="12" fill="#EAD9B4" /></symbol>
+  <symbol id="dish-egg" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="92" fill="#FFFFFF" stroke="#D3E2EE" stroke-width="2" />
+  <circle cx="100" cy="100" r="68" fill="none" stroke="#D3E2EE" stroke-width="2" />
+  <g transform="translate(74 112) rotate(-10)">
+  <path d="M-30 30 V-8 Q-42 -14 -36 -26 Q-28 -36 0 -36 Q28 -36 36 -26 Q42 -14 30 -8 V30 Q30 36 24 36 H-24 Q-30 36 -30 30Z" fill="#B98345" />
+  <path d="M-23 27 V-10 Q-33 -15 -28 -23 Q-22 -29 0 -29 Q22 -29 28 -23 Q33 -15 23 -10 V27 Q23 29 20 29 H-20 Q-23 29 -23 27Z" fill="#F3D9A8" /></g>
+  <path d="M84 86 Q84 58 114 62 Q148 60 146 90 Q152 116 122 116 Q92 122 84 86Z" fill="#FBE2A0" />
+  <circle cx="116" cy="88" r="14" fill="#F5B82E" />
+  <circle cx="118" cy="138" r="12" fill="#D2231A" />
+  <circle cx="118" cy="138" r="7" fill="#EE7C74" />
+  <circle cx="142" cy="126" r="12" fill="#D2231A" />
+  <circle cx="142" cy="126" r="7" fill="#EE7C74" /></symbol>
+</svg>

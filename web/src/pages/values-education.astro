@@ -1,47 +1,55 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
-import Split from '../components/sections/Split.astro';
-import InfoGrid from '../components/sections/InfoGrid.astro';
-import CtaBand from '../components/sections/CtaBand.astro';
-
-const themes = [1, 2, 3].map(() => ({
-  title: '[Value or theme]',
-  text: '[Short description – to be supplied by the school]',
-}));
+import ValuesList from '../components/sections/ValuesList.astro';
+import Steps from '../components/sections/Steps.astro';
+import LeavingGame from '../components/sections/LeavingGame.astro';
+import Book from '../components/art/Book.astro';
+import ThankYou from '../components/art/ThankYou.astro';
 ---
-
 <BaseLayout
   title="Values Education"
-  description="Values Education is Evim Preschool's own curriculum in Polokwane, helping young children grow in kindness, respect and character."
+  description="Values Education is Evim Preschool's own curriculum in Polokwane. Children aged 2 to 5 learn respect, kindness, sharing, honesty, care and good manners."
 >
-  <PageHeader
-    eyebrow="Values Education"
-    title="Growing Little Hearts with Strong Values."
-    lead="Instilling respect, kindness, sharing, honesty and care."
-  />
+  <PageHeader title="Growing little hearts." lead="Values Education is Evim’s own curriculum. It instils good manners in every child, one small lesson at a time." bg="bg-butter" ground="bg-red">
+    <div class="mx-auto max-w-[520px]"><Book /></div>
+  </PageHeader>
 
-  <Split heading="Our own curriculum" photo="Image – cover or page from the Values Education book">
-    <p>Values Education is Evim's own curriculum. It instils good manners in every child: respect, kindness, sharing, honesty and care for others and the world around them.</p>
-  </Split>
+  <section class="gutter band">
+    <div class="wrap">
+      <h2 class="t-section mb-9">What children learn</h2>
+      <ValuesList icons />
+    </div>
+  </section>
 
-  <InfoGrid heading="What children learn" items={ [
-    { title: 'Respect', text: 'Speaking gently, listening to others and respecting teachers and elders.' },
-    { title: 'Kindness', text: 'Noticing how others feel, helping, and being gentle with friends.' },
-    { title: 'Sharing', text: 'Playing together, taking turns and sharing with others.' },
-    { title: 'Honesty', text: 'Telling the truth and admitting mistakes.' },
-    { title: 'Care', text: 'Looking after belongings, nature, animals and the classroom.' },
-    { title: 'Good manners', text: 'Greetings, please, thank you and sorry, and table etiquette.' },
-  ]}  />
+  <section class="gutter band bg-paper">
+    <div class="wrap">
+      <div class="mb-[clamp(32px,4.5vw,56px)] flex max-w-[760px] flex-col gap-4">
+        <h2 class="t-section">Inside a lesson</h2>
+        <p class="t-body">Every lesson follows the same simple, joyful routine, built around our own book. Here are two lessons from it.</p>
+      </div>
+      <div class="flex flex-col gap-[clamp(44px,6.5vw,88px)]">
+        <div class="two items-center">
+          <ThankYou />
+          <Steps items={[
+            { title: 'Look and talk', text: ['Children explore the page together while the teacher asks questions that spark their interest. Every child gets a chance to answer.', 'In this lesson: when do you say thank you to your friends?'] },
+            { title: 'One clear message', text: ['The message of the lesson is repeated all the way through, so it is easy for a small child to remember. Here it is simply “thank you”.'] },
+          ]} />
+        </div>
+        <div class="two items-center">
+          <Steps start={3} items={[
+            { title: 'Learn by doing', text: ['Children colour, draw and solve puzzles from the book while the teacher gently repeats what they are learning.', 'Try this one with your child. We are leaving the house, so tap each thing to turn it off or close it.'] },
+          ]} />
+          <LeavingGame />
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <Split heading="How it works in the classroom" photo="Image – page or illustration from the book" reverse>
-  <p>Each lesson follows a simple, joyful routine built around the Values Education book.</p>
-  <ol class="mt-4 list-decimal space-y-3 pl-5">
-    <li><strong>Look and talk.</strong> Children explore the book's activities together while the teacher asks engaging questions. Every child is given a chance to answer.</li>
-    <li><strong>One clear message.</strong> The message of the lesson is repeated throughout, so it is easy for children to remember.</li>
-    <li><strong>Learn by doing.</strong> Children colour, draw and solve puzzles from the book while the teacher gently repeats what they are learning.</li>
-  </ol>
-</Split>
-
-  <CtaBand />
+  <section class="gutter band bg-sky">
+    <div class="wrap"><div class="flex max-w-[860px] flex-col gap-5">
+      <h2 class="t-section">Good manners, too.</h2>
+      <p class="text-[22px] leading-relaxed">Greetings. Please, thank you and sorry. Table etiquette. The small courtesies that children carry with them long after preschool.</p>
+    </div></div>
+  </section>
 </BaseLayout>

@@ -1,25 +1,34 @@
-// Geçici site verileri. Sonra Sanity "Site Settings" içine taşınacak.
-// Köşeli parantezli değerler okuldan gelecek gerçek bilgilerle değiştirilecek.
+// Okulun bütün iletişim bilgileri burada. Bir yeri değiştirince bütün site güncellenir.
 export const site = {
   name: 'Evim Preschool Polokwane',
+  shortName: 'Evim Preschool',
   tagline: 'My Home of Learning',
-  city: 'Polokwane, South Africa',
-  phone: 'Phone – 064 754 9293',
-  email: 'Email –polokwane@evimpreschools.co.za',
-  address: 'Address – 24 Jaipur Avenue, Polokwane, South Africa',
-  hours: 'Opening hours – 7:00 AM to 5:30 PM, Monday to Friday',
-  whatsapp: '27647549293', // örn. '27XXXXXXXXX'; boşsa WhatsApp bağlantısı gizlenir
-  announcement: 'Announcement – Registration for 2027 is now open!',
-    formEnabled: false, // Adım F'de (form uç noktası) true yapılacak
-  ageGroups: ['[Age group 1 – to be confirmed]', '[Age group 2 – to be confirmed]'],
+
+  announcement: 'Registration for 2027 is now open', // boş bırakılırsa ('') duyuru gizlenir
+
+  phone: '064 754 9293',
+  phoneLink: '+27647549293',
+  whatsapp: '27647549293',
+  email: 'polokwane@evimpreschools.co.za',
+
+  street: '24 Jaipur Avenue',
+  suburb: 'Nirvana',
+  city: 'Polokwane',
+  country: 'South Africa',
+
+  hours: 'Monday to Friday, 7:00 to 17:30',
+  opens: '07:00', // Google için, saat:dakika
+  closes: '17:30',
 };
 
+export const whatsappUrl = `https://wa.me/${site.whatsapp}`;
+export const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.street} ${site.city}`)}`;
+
 export const nav = [
-  { label: 'About', href: '/about' },
-    { label: 'Values Education', href: '/values-education' },
-  { label: 'Programs', href: '/programs' },
-  { label: 'Facilities', href: '/facilities' },
+  { label: 'Home', href: '/' },
+  { label: 'Values Education', href: '/values-education' },
+  { label: 'Programmes', href: '/programmes' },
   { label: 'Meals', href: '/meals' },
+  { label: 'Facilities', href: '/facilities' },
+  { label: 'About', href: '/about' },
 ];
-
-

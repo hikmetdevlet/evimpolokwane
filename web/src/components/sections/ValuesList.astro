@@ -1,0 +1,23 @@
+---
+import Respect from '../art/ValueRespect.astro';
+import Kindness from '../art/ValueKindness.astro';
+import Sharing from '../art/ValueSharing.astro';
+import Honesty from '../art/ValueHonesty.astro';
+import Care from '../art/ValueCare.astro';
+import { values } from '../../data/values';
+interface Props { icons?: boolean }
+const { icons = false } = Astro.props;
+const art: Record<string, any> = { Respect, Kindness, Sharing, Honesty, Care };
+---
+<ul>
+  {values.map(({ name, text }) => {
+    const Icon = art[name];
+    return (
+      <li class="flex flex-wrap items-center gap-x-8 gap-y-1 border-t border-rule pb-[18px] pt-3.5">
+        {icons && Icon && <span class="w-[clamp(68px,8vw,100px)] shrink-0"><Icon /></span>}
+        <span class:list={['font-serif leading-none text-navy', icons ? 'flex-[1_1_200px] text-[clamp(44px,7.4vw,96px)]' : 'flex-[1_1_280px] text-[clamp(44px,5.8vw,76px)]']}>{name}</span>
+        <span class="flex-[1_1_260px] text-[17px] leading-[1.55]">{text}</span>
+      </li>
+    );
+  })}
+</ul>

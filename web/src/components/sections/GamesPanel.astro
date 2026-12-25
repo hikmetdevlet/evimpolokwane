@@ -1,0 +1,11 @@
+---
+import Shapes from '../art/Shapes.astro';
+---
+<div class="flex flex-wrap items-end overflow-hidden rounded-[28px] bg-green-dark text-white">
+  <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-[18px] self-center p-[clamp(28px,4.5vw,56px)] max-[480px]:basis-full">
+    <h2 class="text-[clamp(32px,4.2vw,52px)] leading-[1.06] text-white">Learning through play, growing through discovery.</h2>
+    <p class="t-body">TÜZDER educational games are part of our programme.</p>
+    <slot />
+  </div>
+  <div class="min-w-0 flex-[1_1_360px] px-[clamp(12px,3vw,40px)] pt-8 max-[420px]:basis-full"><Shapes /></div>
+</div>

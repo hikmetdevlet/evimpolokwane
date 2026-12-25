@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import { formatDate, summaryOf, type Post } from '../../lib/blog';
+import Book from '../art/Book.astro';
+interface Props { post: Post; index?: number }
+const { post, index = 0 } = Astro.props;
+const { title, date, cover, coverAlt, draft } = post.data;
+const tint = ['bg-butter', 'bg-mint', 'bg-blush', 'bg-sky'][index % 4];
+---
+<article class="group relative flex flex-col gap-4">
+  <div class:list={['flex aspect-[3/2] items-end justify-center overflow-hidden rounded-3xl', tint]}>
+    {cover ? <Image src={cover} alt={coverAlt ?? ''} widths={[400, 700]} sizes="(min-width: 760px) 380px, 100vw" class="size-full object-cover" /> : <div class="w-4/5"><Book /></div>}
+  </div>
+  <div class="flex flex-col gap-2">
+    <p class="text-[15px] text-muted"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>{draft && <strong class="ml-2 rounded bg-sun px-2 py-0.5 text-navy">Taslak</strong>}</p>
+    <h2 class="text-[30px] leading-[1.12]"><a href={`/blog/${post.id}`} class="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{title}</a></h2>
+    <p class="t-small">{summaryOf(post)}</p>
+  </div>
+</article>

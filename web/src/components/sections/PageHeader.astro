@@ -1,15 +1,15 @@
 ---
-interface Props {
-  eyebrow: string;
-  title: string;
-  lead?: string;
-}
-
-const { eyebrow, title, lead } = Astro.props;
+// Sayfa başlığı. Çizim slot olarak verilir ve alttaki renkli zemine oturur.
+interface Props { title: string; lead: string; bg?: string; ground?: string }
+const { title, lead, bg = 'bg-sky', ground = 'bg-green' } = Astro.props;
 ---
-
-<section class="mx-auto max-w-6xl px-6 pb-10 pt-14">
-  <p class="text-sm font-bold uppercase tracking-[0.12em] text-logo-red">{eyebrow}</p>
-  <h1 class="mt-3 max-w-3xl text-5xl leading-[1.05] sm:text-6xl">{title}</h1>
-  {lead && <p class="mt-5 max-w-2xl text-lg leading-relaxed">{lead}</p>}
+<section class:list={['gutter pt-[clamp(40px,6vw,72px)]', bg]}>
+  <div class="wrap two items-end gap-y-7">
+    <div class="flex flex-col gap-[22px] self-center pb-[clamp(8px,5vw,64px)]">
+      <h1 class="t-page" set:html={title} />
+      <p class="t-lead max-w-[34em]">{lead}</p>
+    </div>
+    <div class="self-end"><slot /></div>
+  </div>
 </section>
+<div aria-hidden="true" class:list={['h-5', ground]}></div>

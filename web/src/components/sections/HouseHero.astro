@@ -1,0 +1,80 @@
+---
+import House from '../art/House.astro';
+import Button from '../ui/Button.astro';
+import { rooms } from '../../data/house';
+---
+<div id="house" class="contents">
+  <section class="gutter overflow-hidden bg-sky pt-[clamp(28px,3vw,40px)]">
+    <div class="mx-auto flex max-w-[1280px] flex-wrap items-end gap-[clamp(20px,3vw,40px)]">
+      <div class="flex min-w-0 flex-[1_1_380px] flex-col gap-[22px] self-center pb-[clamp(0px,3vw,40px)] max-[480px]:basis-full">
+        <h1 class="t-hero">My Home of Learning</h1>
+        <p class="t-lead max-w-[26em]">A preschool in Nirvana, Polokwane for children aged 2 to 5. Good manners, freshly cooked meals and plenty of room to play.</p>
+        <div class="flex flex-wrap gap-3.5">
+          <Button href="/admissions">Enrol now</Button>
+          <Button href="/admissions" variant="line">Book a school visit</Button>
+        </div>
+      </div>
+      <div class="relative min-w-0 flex-[1.7_1_560px] max-[620px]:basis-full">
+        <House />
+        {rooms.map((r) => (
+          <button type="button" data-room={r.id} aria-label={r.name} aria-pressed="false" class="pin" style={`left:${((r.x / 850) * 100).toFixed(2)}%;top:${((r.y / 562) * 100).toFixed(2)}%`}><span></span></button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Look inside the house" class="gutter bg-green pb-9 pt-7 text-white">
+    <div class="wrap grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-center gap-x-[clamp(24px,5vw,72px)] gap-y-6">
+      <div aria-live="polite" class="flex min-h-[124px] flex-col justify-center gap-1.5">
+        <h2 id="room-title" class="text-[clamp(26px,2.8vw,34px)] leading-[1.12] text-white">Evim means “my home” in Turkish.</h2>
+        <p id="room-text" class="t-small">So we built the school like one. Tap a room to look inside.</p>
+        <a id="room-link" href="/" hidden class="more py-1"></a>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        {rooms.map((r) => (
+          <button type="button" data-room={r.id} aria-pressed="false" class="min-h-11 rounded-full border-2 border-[#8CC4B2] px-[18px] py-2 text-[15px] font-bold text-white transition-colors hover:border-white aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-green-dark">{r.name}</button>
+        ))}
+      </div>
+    </div>
+  </section>
+  <script type="application/json" id="room-data" is:inline set:html={JSON.stringify(rooms)} />
+</div>
+
+<style is:global>
+  .pin { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: flex; align-items: center; justify-content: center; }
+  .pin span { width: 26px; height: 26px; border-radius: 50%; border: 3px solid #fff; background: var(--color-navy); box-shadow: 0 2px 8px rgb(32 32 51 / .35); transition: transform .2s, background-color .2s; }
+  .pin:hover span { transform: scale(1.18); }
+  .pin[aria-pressed='true'] span { background: var(--color-red); }
+  @media (max-width: 560px) { .pin { display: none; } }
+</style>
+
+<script>
+  const root = document.getElementById('house');
+  const data = document.getElementById('room-data');
+  if (root && data) {
+    type Room = { id: string; title: string; text: string; href: string; link: string };
+    const rooms: Room[] = JSON.parse(data.textContent ?? '[]');
+    const title = document.getElementById('room-title')!;
+    const text = document.getElementById('room-text')!;
+    const link = document.getElementById('room-link') as HTMLAnchorElement;
+    const intro = { title: title.textContent!, text: text.textContent! };
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-room]');
+    let open: string | null = null;
+
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        open = open === button.dataset.room ? null : button.dataset.room!;
+        const room = rooms.find((r) => r.id === open);
+        title.textContent = room?.title ?? intro.title;
+        text.textContent = room?.text ?? intro.text;
+        link.hidden = !room;
+        if (room) {
+          link.href = room.href;
+          link.textContent = room.link;
+        }
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.room === open)));
+        root.querySelectorAll<SVGElement>('.veil').forEach((v) => v.classList.toggle('on', open !== null && v.dataset.veil !== open));
+      }),
+    );
+  }
+</script>

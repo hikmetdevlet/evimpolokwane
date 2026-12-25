@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { getPhoto } from '../../lib/photos';
+
+// src/assets/photos/ klasöründe bu adla bir dosya varsa fotoğrafı gösterir.
+// Yoksa içine yazılan yedek çizimi gösterir.
+interface Props {
+  name: string;
+  alt: string;
+  ratio?: string;
+  sizes?: string;
+}
+const { name, alt, ratio = '3 / 2', sizes = '(min-width: 1000px) 640px, 100vw' } = Astro.props;
+const photo = getPhoto(name);
+---
+{photo ? (
+  <Image src={photo} alt={alt} widths={[480, 800, 1200]} sizes={sizes} class="block w-full rounded-3xl object-cover" style={`aspect-ratio:${ratio}`} />
+) : (
+  <slot />
+)}

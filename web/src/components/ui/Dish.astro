@@ -1,0 +1,5 @@
+---
+interface Props { kind: string }
+const { kind } = Astro.props;
+---
+<svg viewBox="0 0 200 200" aria-hidden="true" class="block h-auto w-full"><use href={`#dish-${kind}`} /></svg>

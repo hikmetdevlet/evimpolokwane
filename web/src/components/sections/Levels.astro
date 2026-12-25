@@ -1,0 +1,15 @@
+---
+import { levels } from '../../data/programmes';
+---
+<ol class="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-x-6 gap-y-7">
+  {levels.map((l) => (
+    <li class="flex items-start gap-4 border-b-[6px] pb-5" style={`border-color:${l.color}`}>
+      <svg viewBox="0 0 56 52" aria-hidden="true" class="block w-[52px] shrink-0"><path d="M4 24 L28 5 L52 24" fill="none" stroke="#202033" stroke-width="7" /><path d="M11 25 L28 11 L45 25 V50 H11Z" fill={l.color} /></svg>
+      <div>
+        <h3 class="mb-1.5 text-[29px] leading-[1.1]">{l.name}</h3>
+        {l.ages && <p class="t-small font-bold text-navy">{l.ages}</p>}
+        <p class="t-small">{l.text}</p>
+      </div>
+    </li>
+  ))}
+</ol>

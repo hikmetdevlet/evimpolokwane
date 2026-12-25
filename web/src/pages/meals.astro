@@ -2,44 +2,40 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
 import WeeklyMenu from '../components/sections/WeeklyMenu.astro';
-import InfoGrid from '../components/sections/InfoGrid.astro';
-import Split from '../components/sections/Split.astro';
-import CtaBand from '../components/sections/CtaBand.astro';
-
-const items = [{ title: 'Freshly prepared at school', text: 'Our meals are prepared at school every day, not brought in.' },
-{ title: 'Dietitian-approved menus', text: 'Our menus are approved by a dietitian to give children the balanced nutrition they need.' },
-{ title: 'Variety every week', text: 'A two-week rotating menu with fruit, vegetables, whole grains, lean meat, beans and dairy.' },
-];
+import ThreePoints from '../components/sections/ThreePoints.astro';
+import DishSprite from '../components/art/DishSprite.astro';
+import Dish from '../components/ui/Dish.astro';
+import Todo from '../components/ui/Todo.astro';
 ---
-
 <BaseLayout
-  title="Meals"
-  description="Healthy school meals at Evim Preschool in Polokwane: see this week's menu, plus extra gastronomy and farming activities."
+  title="Healthy School Meals & Weekly Menu"
+  description="Breakfast, lunch and two snacks, cooked at Evim Preschool in Polokwane every day on a dietitian-approved menu. See the full two-week menu."
 >
-  <PageHeader
-    eyebrow="Meals"
-    title="Healthy Meals. Happy Little Learners."
-    lead="Every day at Evim, children enjoy breakfast, lunch and two healthy snacks, freshly prepared at school. Our dietitian-approved menu rotates over two weeks, so there is always variety."
-  />
+  <DishSprite />
+  <PageHeader title="Healthy meals.<br>Happy little learners." lead="Breakfast, lunch and two healthy snacks, freshly prepared at school every day. Our dietitian-approved menu rotates over two weeks, so there is always variety." bg="bg-blush" ground="bg-red">
+    <div class="mx-auto grid max-w-[430px] grid-cols-2 gap-4 pb-9">{['porridge', 'fruit', 'fish', 'stew'].map((kind) => <Dish kind={kind} />)}</div>
+  </PageHeader>
 
   <WeeklyMenu />
 
-  <InfoGrid heading="How we feed little learners" items={items} />
+  <section class="gutter band bg-paper">
+    <div class="wrap">
+      <h2 class="t-section mb-10">From our own kitchen</h2>
+      <ThreePoints items={[
+        { title: 'Cooked at school', text: 'Our meals are prepared here every day, not brought in.', color: '#D2231A' },
+        { title: 'Dietitian-approved', text: 'Our menus are approved by a dietitian, for the balanced nutrition growing children need.', color: '#087A59' },
+        { title: 'Always something new', text: 'Fruit, vegetables, whole grains, lean meat, fish, beans and dairy, over a two-week rotation.', color: '#F5B82E' },
+      ]} />
+    </div>
+  </section>
 
-  <Split
-    id="extras"
-    eyebrow="Extra activity"
-    heading="Gastronomy"
-    photo="Photo – cooking activity (parental consent required)"
-  >
-    <p>Cooking is a hands-on way to learn about food, numbers, colours and teamwork.</p>
-    <p>[Describe the gastronomy activities, age groups, how often and any extra cost – to be supplied.]</p>
-  </Split>
-
-  <Split eyebrow="Extra activity" heading="Farming" photo="Photo – farming activity" reverse>
-    <p>Understanding where food comes from builds respect for nature and for the people who grow it.</p>
-    <p>[Describe the farming activities, age groups, how often and any extra cost – to be supplied.]</p>
-  </Split>
-
-  <CtaBand />
+  <section class="gutter band">
+    <div class="wrap two items-center">
+      <h2 class="t-section">Allergies and special diets</h2>
+      <div class="flex flex-col gap-4">
+        <p class="t-body">Our menu includes milk, eggs, wheat, fish and peanut butter. Please tell us about any allergy before your child’s first day.</p>
+        <Todo>Okulun alerji ve özel diyet uygulaması: src/pages/meals.astro</Todo>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -1,0 +1,8 @@
+---
+// Eksik bilgi notu. Yalnızca "npm run dev" ile kendi bilgisayarınızda görünür, canlı siteye çıkmaz.
+---
+{import.meta.env.DEV && (
+  <p class="rounded-[10px] border-[1.5px] border-dashed border-[#7B8794] bg-white px-4 py-3 text-[15px] leading-normal text-muted">
+    [<slot />]
+  </p>
+)}

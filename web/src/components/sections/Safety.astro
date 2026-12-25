@@ -1,0 +1,15 @@
+---
+import Gate from '../art/Gate.astro';
+const points = ['A secure system for every entry and exit', 'Security cameras', 'One teacher for every 15 children'];
+---
+<section id="safety" class="gutter bg-mist pt-[clamp(36px,8vw,104px)]">
+  <div class="wrap two items-end gap-y-10">
+    <div class="flex flex-col gap-5 pb-[clamp(16px,6vw,80px)]">
+      <h2 class="t-section">Your child’s safety starts at the gate.</h2>
+      <ul class="mt-2">{points.map((p) => <li class="border-t border-rule py-4 text-[19px] font-medium leading-[1.45] text-navy">{p}</li>)}</ul>
+      <slot />
+    </div>
+    <Gate />
+  </div>
+</section>
+<div aria-hidden="true" class="h-[18px] bg-green-dark"></div>

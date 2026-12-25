@@ -1,0 +1,17 @@
+---
+// Numaralı adımlar. text HTML içerebilir.
+interface Props { items: { title: string; text: string[] }[]; start?: number }
+const { items, start = 1 } = Astro.props;
+const colors = ['text-red', 'text-teal-dark', 'text-green', 'text-navy'];
+---
+<ol start={start}>
+  {items.map(({ title, text }, i) => (
+    <li class="flex gap-6 border-t border-rule py-6">
+      <span aria-hidden="true" class:list={['shrink-0 basis-10 font-serif text-[52px] leading-[.9]', colors[(i + start - 1) % 4]]}>{i + start}</span>
+      <div class="flex min-w-0 flex-col gap-3">
+        <h3 class="text-[30px] leading-[1.15]">{title}</h3>
+        {text.map((t) => <p class="t-body">{t}</p>)}
+      </div>
+    </li>
+  ))}
+</ol>

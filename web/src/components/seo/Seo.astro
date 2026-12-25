@@ -4,9 +4,11 @@ interface Props {
   description: string;
   image?: string;
   noindex?: boolean;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, description, image, noindex = false } = Astro.props;
+const { title, description, image, noindex = false, type = 'website', jsonLd } = Astro.props;
 const siteName = 'Evim Preschool';
 const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true' && !noindex;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -19,7 +21,7 @@ const ogImage = new URL(image ?? '/og-default.png', Astro.site);
 <link rel="canonical" href={canonical} />
 <meta name="robots" content={indexable ? 'index, follow' : 'noindex, nofollow'} />
 
-<meta property="og:type" content="website" />
+<meta property="og:type" content={type} />
 <meta property="og:site_name" content={siteName} />
 <meta property="og:locale" content="en_ZA" />
 <meta property="og:title" content={fullTitle} />
@@ -27,3 +29,4 @@ const ogImage = new URL(image ?? '/og-default.png', Astro.site);
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
 <meta name="twitter:card" content="summary_large_image" />
+{jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}

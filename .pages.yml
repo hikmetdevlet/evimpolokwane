@@ -1,0 +1,27 @@
+# Blog yazma ekranı: https://app.pagescms.org
+media:
+  input: web/src/assets/blog
+  output: ../../assets/blog
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: web/src/content/blog
+    filename: '{primary}.md'
+    view:
+      primary: title
+      fields: [title, date, draft]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: summary, label: Short summary, type: text, description: 'One or two sentences. Shown on the blog page and in Google.' }
+      - { name: cover, label: Cover photo, type: image }
+      - { name: coverAlt, label: Describe the photo, type: string, description: 'For people who cannot see it. Example: A bowl of fruit on a table.' }
+      - { name: draft, label: Draft (not on the live site), type: boolean, default: true }
+      - { name: body, label: Post, type: rich-text }

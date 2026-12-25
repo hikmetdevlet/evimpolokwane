@@ -1,0 +1,12 @@
+---
+import Farming from '../art/Farming.astro';
+import Gastronomy from '../art/Gastronomy.astro';
+import MessyPlay from '../art/MessyPlay.astro';
+const card = 'flex min-w-0 flex-[1_1_300px] flex-col overflow-hidden rounded-3xl';
+const text = 'flex flex-1 flex-col gap-2 px-7 pb-5 pt-7';
+---
+<div class="flex flex-wrap gap-5">
+  <article class={`${card} bg-[#BFE4F2]`}><div class={text}><h3 class="text-[32px] leading-[1.1]">Farming</h3><p class="t-small">Finding out where food comes from, with hands in the soil.</p></div><Farming /></article>
+  <article class={`${card} bg-blush`}><div class={text}><h3 class="text-[32px] leading-[1.1]">Gastronomy</h3><p class="t-small">A hands-on way to meet food, numbers, colours and teamwork.</p></div><Gastronomy /></article>
+  <article class={`${card} bg-[#BFE5E8]`}><div class={text}><h3 class="text-[32px] leading-[1.1]">Messy play</h3><p class="t-small">Paint, texture and freedom to make a proper mess.</p></div><MessyPlay /></article>
+</div>

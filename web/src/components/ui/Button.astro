@@ -1,22 +1,22 @@
 ---
 interface Props {
   href: string;
-  variant?: 'primary' | 'outline' | 'light' | 'outline-light';
-  class?: string;
-  download?: boolean;
+  variant?: 'green' | 'line' | 'white' | 'white-line';
+  external?: boolean;
+  [key: string]: unknown;
 }
-
-const { href, variant = 'primary', class: className, download = false } = Astro.props;
-
-const base =
-  'inline-flex min-h-11 items-center justify-center rounded-full px-6 py-3 text-[15px] font-bold transition-colors';
-
-const variants = {
-  primary: 'bg-green text-white hover:bg-green-dark',
-  outline: 'border-2 border-navy text-navy hover:bg-navy hover:text-white',
-  light: 'bg-white text-green-dark hover:bg-mist',
-  'outline-light': 'border-2 border-white text-white hover:bg-white hover:text-green-dark',
+const { href, variant = 'green', external = false, class: className, ...rest } = Astro.props;
+const looks = {
+  green: 'border-green bg-green text-white hover:border-green-dark hover:bg-green-dark',
+  line: 'border-navy text-navy hover:bg-navy hover:text-white',
+  white: 'border-white bg-white text-green-dark hover:bg-mint hover:border-mint',
+  'white-line': 'border-white text-white hover:bg-white hover:text-green-dark',
 };
 ---
-
-<a href={href} download={download} class:list={[base, variants[variant], className]}><slot /></a>
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  class:list={['inline-flex min-h-[52px] items-center justify-center rounded-full border-2 px-7 py-3 text-base font-bold leading-tight transition-colors', looks[variant], className]}
+  {...rest}
+><slot /></a>
