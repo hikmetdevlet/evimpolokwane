@@ -6,7 +6,7 @@ import GamesPanel from '../components/sections/GamesPanel.astro';
 import Extras from '../components/sections/Extras.astro';
 import Classroom from '../components/art/Classroom.astro';
 import Todo from '../components/ui/Todo.astro';
-import { games, levels, options } from '../data/programmes';
+import { levels, options } from '../data/programmes';
 ---
 <BaseLayout
   title="Programmes"
@@ -50,11 +50,7 @@ import { games, levels, options } from '../data/programmes';
 
   <section class="gutter band">
     <div class="wrap">
-      <div id="games"><GamesPanel>
-        {games.length > 0 ? (
-          <ul class="mt-2">{games.map((g) => <li class="border-t border-white/30 py-3"><strong>{g.name}</strong><br />{g.text}</li>)}</ul>
-        ) : <Todo>TÜZDER oyunlarının adları ve neyi geliştirdikleri: src/data/programmes.ts</Todo>}
-      </GamesPanel></div>
+      <div id="games"><GamesPanel /></div>
       <h2 id="extras" class="t-section mb-7 mt-[clamp(44px,7vw,88px)]">Extra activities</h2>
       <Extras />
     </div>

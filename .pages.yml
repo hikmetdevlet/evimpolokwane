@@ -1,9 +1,17 @@
-# Blog yazma ekranı: https://app.pagescms.org
+# Blog ve etkinlik ekranı: https://app.pagescms.org
 media:
-  input: web/src/assets/blog
-  output: ../../assets/blog
-  extensions: [jpg, jpeg, png, webp]
-  rename: safe
+  - name: photos
+    label: Photos
+    input: web/src/assets/blog
+    output: ../../assets/blog
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: activity-pdfs
+    label: Activity PDFs
+    input: web/public/activities
+    output: /activities
+    extensions: [pdf]
+    rename: safe
 
 content:
   - name: blog
@@ -21,7 +29,39 @@ content:
       - { name: title, label: Title, type: string, required: true }
       - { name: date, label: Date, type: date, required: true }
       - { name: summary, label: Short summary, type: text, description: 'One or two sentences. Shown on the blog page and in Google.' }
-      - { name: cover, label: Cover photo, type: image }
+      - { name: cover, label: Cover photo, type: image, options: { media: photos } }
       - { name: coverAlt, label: Describe the photo, type: string, description: 'For people who cannot see it. Example: A bowl of fruit on a table.' }
       - { name: draft, label: Draft (not on the live site), type: boolean, default: true }
-      - { name: body, label: Post, type: rich-text }
+      - { name: body, label: Post, type: rich-text, options: { media: photos } }
+
+  - name: activities
+    label: Activities for parents
+    type: collection
+    path: web/src/content/activities
+    filename: '{primary}.md'
+    view:
+      primary: title
+      fields: [title, area, draft]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: summary, label: Short summary, type: text, required: true, description: 'One sentence.' }
+      - name: area
+        label: Theme
+        type: select
+        required: true
+        options:
+          values:
+            - { value: think, label: Thinking }
+            - { value: values, label: Values }
+            - { value: play, label: Learn & Play }
+            - { value: kitchen, label: Our Kitchen }
+            - { value: garden, label: Garden }
+            - { value: create, label: Create }
+      - { name: ageFrom, label: Youngest age, type: number, required: true, default: 2 }
+      - { name: ageTo, label: Oldest age, type: number, required: true, default: 5 }
+      - { name: time, label: Time, type: string, description: 'Example: 15 minutes' }
+      - { name: needs, label: What you need, type: string, description: 'Example: Crayons and glue' }
+      - { name: pdf, label: PDF to download, type: file, required: true, options: { media: activity-pdfs, extensions: [pdf] } }
+      - { name: preview, label: Picture of the page, type: image, options: { media: photos } }
+      - { name: draft, label: Draft (not on the live site), type: boolean, default: true }
+      - { name: body, label: How to do it, type: rich-text, options: { media: photos } }

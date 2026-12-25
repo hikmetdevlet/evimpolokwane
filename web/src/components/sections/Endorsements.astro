@@ -1,0 +1,25 @@
+---
+// Kitapların arka kapağındaki iki onay
+import { endorsements } from '../../data/thinking';
+---
+<div>
+  <ul class="grid gap-4 md:grid-cols-2 md:gap-6">
+    {endorsements.map((e) => (
+      <li class="flex items-start gap-5 rounded-[22px] bg-white p-[clamp(20px,2.6vw,32px)] text-ink shadow-[0_10px_28px_rgb(32_32_51/.12)]">
+        <svg viewBox="0 0 64 76" class="h-auto w-[clamp(48px,5vw,64px)] shrink-0" aria-hidden="true">
+          <path d="M18 44 10 74l12-5 8 7 6-28ZM46 44l8 30-12-5-8 7-6-28Z" fill={e.ribbon} />
+          <circle cx="32" cy="28" r="27" fill="#F5B82E" /><circle cx="32" cy="28" r="20" fill="#fff" />
+          {e.icon === 'cap'
+            ? <><path d="M32 17 14 26l18 9 18-9Z" fill="#202033" /><path d="M22 31v7q10 6 20 0v-7l-10 5Z" fill="#202033" /><path d="M48 27v10" stroke="#202033" stroke-width="2.6" stroke-linecap="round" /></>
+            : <path d="m22 29 7 7 14-15" fill="none" stroke="#087A59" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />}
+        </svg>
+        <div class="flex min-w-0 flex-col gap-1.5">
+          <p class="text-base font-bold text-green">{e.verb}</p>
+          <p class="font-serif text-[clamp(23px,2.1vw,29px)] leading-[1.15] text-navy">{e.name}</p>
+          <p class="text-[17px] leading-normal">{e.text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-4 text-[15px] opacity-85">As stated by the publisher on the books.</p>
+</div>

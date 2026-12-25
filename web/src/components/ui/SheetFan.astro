@@ -1,0 +1,12 @@
+---
+// Üst üste duran üç etkinlik sayfası
+import { Image } from 'astro:assets';
+import type { Activity } from '../../lib/activities';
+interface Props { activities: Activity[]; ids: string[] }
+const { activities, ids } = Astro.props;
+const sheets = ids.flatMap((id) => activities.find((a) => a.id === id)?.data.preview ?? []);
+const place = ['left-[4%] top-[13%] -rotate-6', 'left-[29%] top-[2%] z-10', 'right-[4%] top-[14%] rotate-6'];
+---
+<div aria-hidden="true" class="relative mx-auto aspect-[10/7.4] w-full max-w-[540px] overflow-hidden">
+  {sheets.map((src, i) => <Image src={src} alt="" widths={[260, 480]} sizes="260px" class:list={['absolute h-auto w-[42%] rounded-md shadow-[0_12px_30px_rgb(32_32_51/.22)]', place[i]]} />)}
+</div>

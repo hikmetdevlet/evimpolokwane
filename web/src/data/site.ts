@@ -16,6 +16,11 @@ export const site = {
   city: 'Polokwane',
   country: 'South Africa',
 
+  // Kurum bilgileri, sayfanın altında görünür. Numaralar boşsa ('') gizlenir.
+  about: 'We are a non-profit organisation (NGO) caring for children aged 2 to 5 in Polokwane.',
+  npoNumber: '', // örn. '123-456 NPO'
+  emisNumber: '',
+
   hours: 'Monday to Friday, 7:00 to 17:00',
   opens: '07:00', // Google için, saat:dakika
   closes: '17:00',
@@ -32,7 +37,5 @@ export const nav = [
   { label: 'Learn & Play', href: '/programmes' },
   { label: 'Our Kitchen', href: '/meals' },
   { label: 'Our Spaces', href: '/facilities' },
+  { label: 'Parents’ Corner', href: '/parents' },
 ];
-
-// Blogun menüdeki adı. İlk yazı yayınlanınca menüye kendiliğinden eklenir.
-export const blogLink = { label: 'Parents’ Corner', href: '/blog' };

@@ -1,15 +1,16 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../../assets/evim-logo.png';
-import { blogLink, nav, site } from '../../data/site';
-import { getPosts } from '../../lib/blog';
+import { nav, site } from '../../data/site';
 
-// Blog bağlantısı ilk yazı yayınlanınca menüye kendiliğinden eklenir.
-const hasPosts = (await getPosts()).length > 0;
-const links = hasPosts ? [...nav, blogLink] : nav;
-
+const links = nav;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
+const isCurrent = (href: string) => {
+  if (href === '/') return path === '/';
+  if (href === '/parents' && path.startsWith('/blog')) return true; // blog da Parents’ Corner'a aittir
+  if (href === '/programmes' && path === '/thinking-skills') return true;
+  return path === href || path.startsWith(`${href}/`);
+};
 ---
 <div class="gutter bg-navy text-[15px] text-white">
   <div class="wrap flex items-center justify-between gap-6 py-2">

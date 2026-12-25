@@ -7,8 +7,13 @@ import TodaysMenu from '../components/sections/TodaysMenu.astro';
 import GamesPanel from '../components/sections/GamesPanel.astro';
 import Extras from '../components/sections/Extras.astro';
 import Safety from '../components/sections/Safety.astro';
+import Button from '../components/ui/Button.astro';
+import SheetFan from '../components/ui/SheetFan.astro';
 import Levels from '../components/sections/Levels.astro';
 import { site } from '../data/site';
+import { getActivities } from '../lib/activities';
+
+const activities = await getActivities();
 
 const facts = [
   { big: '2 to 5', text: 'years old, from Play Group to Grade RR. Grade R to Grade 12 continue at our sister school, on a separate campus.' },
@@ -62,12 +67,13 @@ const jsonLd = {
     </div>
   </section>
 
+  <section class="gutter band"><div class="wrap"><GamesPanel /></div></section>
+
   <TodaysMenu />
 
   <section class="gutter band">
     <div class="wrap">
-      <GamesPanel><a href="/programmes" class="more text-white">See our programmes</a></GamesPanel>
-      <div class="mb-7 mt-[clamp(44px,7vw,88px)] flex flex-col gap-3.5">
+      <div class="mb-7 flex flex-col gap-3.5">
         <h2 class="t-section">Little hands, busy with real things.</h2>
         <p class="t-body">Three extra activities that go beyond the classroom.</p>
       </div>
@@ -76,6 +82,17 @@ const jsonLd = {
   </section>
 
   <Safety><a href="/facilities" class="more text-green-dark">See our facilities</a></Safety>
+
+  <section class="gutter bg-mint pt-[clamp(36px,7vw,88px)]">
+    <div class="wrap two items-end">
+      <div class="flex flex-col items-start gap-5 self-center pb-[clamp(8px,5vw,72px)]">
+        <h2 class="t-section">Take a little Evim home.</h2>
+        <p class="t-body">Free activities to print and enjoy with your child: colouring, counting, simple recipes and small acts of kindness. No sign-up.</p>
+        <Button href="/parents">Visit the Parents’ Corner</Button>
+      </div>
+      <SheetFan activities={activities} ids={['rainbow-fruit-cups', 'my-kindness-week', 'my-bean-diary']} />
+    </div>
+  </section>
 
   <section class="gutter band">
     <div class="wrap">

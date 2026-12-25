@@ -12,5 +12,3 @@ export const levels = [
   { name: 'Our sister school', text: 'Grade R to Grade 12, on a separate campus', ages: '', color: '#087A59' },
 ];
 
-// Oynadığınız TÜZDER oyunları. Örn. { name: 'Oyunun adı', text: 'Neyi geliştirdiği' }. Boşken sitede görünmez.
-export const games: { name: string; text: string }[] = [];

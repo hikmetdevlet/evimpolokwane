@@ -1,0 +1,64 @@
+---
+import { getImage, Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ActivityCard from '../../components/ui/ActivityCard.astro';
+import Button from '../../components/ui/Button.astro';
+import { agesOf, areaOf, getActivities } from '../../lib/activities';
+
+export async function getStaticPaths() {
+  const all = await getActivities();
+  return all.map((activity) => {
+    const rest = all.filter((a) => a.id !== activity.id);
+    const more = [...rest.filter((a) => a.data.area === activity.data.area), ...rest.filter((a) => a.data.area !== activity.data.area)].slice(0, 3);
+    return { params: { slug: activity.id }, props: { activity, more } };
+  });
+}
+const { activity, more } = Astro.props;
+const { title, summary, time, needs, pdf, preview, draft } = activity.data;
+const area = areaOf(activity);
+const { Content } = await render(activity);
+const shareImage = preview ? (await getImage({ src: preview, width: 1000, format: 'jpg' })).src : undefined;
+const facts = [
+  { name: 'Age', value: agesOf(activity).replace(/^Ages? /, '') + ' years' },
+  ...(time ? [{ name: 'Time', value: time }] : []),
+  ...(needs ? [{ name: 'You need', value: needs }] : []),
+];
+const url = new URL(`/parents/${activity.id}`, Astro.site).href;
+---
+<BaseLayout title={`${title}: Free Printable Activity`} description={`${summary} A free printable activity for ages ${activity.data.ageFrom} to ${activity.data.ageTo} from Evim Preschool, Polokwane.`} image={shareImage} noindex={draft}>
+  <article class="gutter pb-[clamp(48px,7vw,96px)] pt-[clamp(28px,4vw,48px)]">
+    <div class="wrap">
+      <a href="/parents#activities" class="more text-green">All activities</a>
+      <div class="two mt-7 items-start">
+        <div class:list={['flex justify-center rounded-[28px] p-[clamp(20px,4vw,48px)]', area.tint]}>
+          {preview && <Image src={preview} alt={`Preview of the printable page “${title}”`} widths={[480, 800, 1100]} sizes="(min-width: 1000px) 480px, 90vw" loading="eager" class="h-auto w-full rounded-md shadow-[0_14px_34px_rgb(32_32_51/.2)]" />}
+        </div>
+        <div class="flex flex-col gap-6">
+          <p><span class:list={['rounded-full px-4 py-1 text-[15px] font-bold text-white', area.pill]}>{area.label}</span>{draft && <strong class="ml-3 rounded bg-sun px-2 py-0.5 text-navy">Taslak: canlı sitede görünmez</strong>}</p>
+          <h1 class="text-[clamp(40px,5vw,64px)] leading-[1.04]">{title}</h1>
+          <p class="t-lead">{summary}</p>
+          <dl class="border-b border-rule">{facts.map((f) => <div class="flex gap-5 border-t border-rule py-3 text-[17px]"><dt class="w-24 shrink-0 font-bold text-navy">{f.name}</dt><dd>{f.value}</dd></div>)}</dl>
+          <div class="flex flex-wrap gap-3.5">
+            <Button href={pdf} download>Download PDF</Button>
+            <Button id="share-activity" href={`https://wa.me/?text=${encodeURIComponent(`${title}: ${url}`)}`} data-title={title} variant="line" external>Share on WhatsApp</Button>
+          </div>
+          <div class="prose mt-3"><Content /></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="gutter band bg-paper">
+    <div class="wrap">
+      <h2 class="t-section mb-9">More to try</h2>
+      <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-8 gap-y-12">{more.map((a) => <ActivityCard activity={a} />)}</ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Paylaşılan bağlantı, sayfanın o an açık olduğu adrestir (alan adı bağlanmadan da çalışır).
+  const share = document.getElementById('share-activity') as HTMLAnchorElement | null;
+  if (share) share.href = `https://wa.me/?text=${encodeURIComponent(`${share.dataset.title}: ${location.origin}${location.pathname}`)}`;
+</script>

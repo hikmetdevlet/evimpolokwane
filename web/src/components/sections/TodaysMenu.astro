@@ -35,7 +35,7 @@ const pill = 'min-h-11 rounded-full px-3 py-2 text-[15px] font-bold text-navy ar
         </div>
       ))}
     </div>
-    <div class="mt-11 flex"><a href="/meals" class="more text-green-dark">See both weeks in full</a></div>
+    <div class="mt-11 flex flex-wrap items-center justify-between gap-x-10 gap-y-4"><a href="/meals" class="more self-auto text-green-dark">See both weeks in full</a><p class="text-base">The menu may change slightly with the seasons.</p></div>
     <script type="application/json" id="menu-data" is:inline set:html={JSON.stringify(data)} />
   </div>
 </section>

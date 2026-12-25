@@ -1,11 +1,17 @@
 ---
-import Shapes from '../art/Shapes.astro';
+import BookFan from '../ui/BookFan.astro';
+import Button from '../ui/Button.astro';
+import Endorsements from './Endorsements.astro';
 ---
-<div class="flex flex-wrap items-end overflow-hidden rounded-[28px] bg-green-dark text-white">
-  <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-[18px] self-center p-[clamp(28px,4.5vw,56px)] max-[480px]:basis-full">
-    <h2 class="text-[clamp(32px,4.2vw,52px)] leading-[1.06] text-white">Learning through play, growing through discovery.</h2>
-    <p class="t-body">TÜZDER educational games are part of our programme.</p>
-    <slot />
+<div class="overflow-hidden rounded-[28px] bg-green-dark px-[clamp(20px,4.5vw,60px)] py-[clamp(36px,5vw,64px)] text-white">
+  <div class="two items-center">
+    <div class="flex flex-col items-start gap-5">
+      <h2 class="text-[clamp(40px,5.4vw,70px)] leading-[1.02] text-white">This is not just a book.</h2>
+      <p class="t-lead text-white">It is a maze to escape, a pattern to crack and a picture to finish. With the TÜZDER thinking skills series, children learn to focus, reason and solve problems: skills they will use for life.</p>
+      <ul class="flex flex-wrap gap-2.5 text-[17px] font-bold text-navy"><li class="rounded-full bg-sun px-5 py-2">Ages 4 and 5</li><li class="rounded-full bg-sun px-5 py-2">Twice a week</li></ul>
+      <Button href="/thinking-skills" variant="white">Look inside and try a puzzle</Button>
+    </div>
+    <BookFan />
   </div>
-  <div class="min-w-0 flex-[1_1_360px] px-[clamp(12px,3vw,40px)] pt-8 max-[420px]:basis-full"><Shapes /></div>
+  <div class="mt-[clamp(28px,4vw,48px)]"><Endorsements /></div>
 </div>

@@ -1,0 +1,9 @@
+---
+import { Image } from 'astro:assets';
+import { thinkingLevels } from '../../data/thinking';
+const covers = thinkingLevels.map((l, i) => l.books[[0, 0, 2][i]].cover);
+const place = ['left-[3%] top-[16%] -rotate-6', 'left-[29%] top-[4%] z-10', 'right-[3%] top-[17%] rotate-6'];
+---
+<div aria-hidden="true" class="relative mx-auto aspect-[10/6.4] w-full max-w-[540px]">
+  {covers.map((src, i) => <Image src={src} alt="" widths={[260, 480]} sizes="230px" class:list={['absolute h-auto w-[42%] rounded-r-lg shadow-[0_12px_30px_rgb(32_32_51/.28)]', place[i]]} />)}
+</div>

@@ -1,30 +1,41 @@
 ---
-import { blogLink, mapUrl, nav, site, whatsappUrl } from '../../data/site';
+import { mapUrl, nav, site, whatsappUrl } from '../../data/site';
+import { options } from '../../data/programmes';
 import { getPosts } from '../../lib/blog';
 
 const hasPosts = (await getPosts()).length > 0;
 const links = [
   ...nav.filter((n) => n.href !== '/'),
-  ...(hasPosts ? [blogLink] : []),
-  { label: 'Admissions and downloads', href: '/admissions' },
+  { label: 'Thinking skills', href: '/thinking-skills' },
+  ...(hasPosts ? [{ label: 'Blog', href: '/blog' }] : []),
+  { label: 'Admissions', href: '/admissions' },
+  { label: 'Forms and documents', href: '/admissions#documents' },
+];
+const numbers = [
+  ...(site.npoNumber ? [`NPO number ${site.npoNumber}`] : []),
+  ...(site.emisNumber ? [`EMIS number ${site.emisNumber}`] : []),
 ];
 const head = 'mb-2 font-sans text-base font-bold text-[#B7DDE0]';
 const link = 'py-1.5 hover:underline';
 ---
 <footer class="gutter bg-navy pb-7 pt-[clamp(36px,6vw,72px)] text-white">
   <div class="wrap">
-    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(230px,100%),1fr))] gap-x-12 gap-y-9 text-base">
-      <div>
+    <div class="grid gap-x-10 gap-y-9 text-base sm:grid-cols-2 lg:grid-cols-[1.5fr_1.15fr_1.3fr_1fr]">
+      <div class="flex max-w-[320px] flex-col gap-3">
         <p class="font-serif text-[30px] leading-tight">{site.shortName}</p>
-        <p class="mt-2 text-[#B7DDE0]">{site.tagline}</p>
+        <p class="text-[#B7DDE0]">{site.tagline}</p>
+        <p class="leading-relaxed">{site.about}</p>
+        <p class="leading-relaxed">Our sister school continues from Grade R to Grade 12, on a separate campus.</p>
+        {numbers.map((n) => <p class="text-[15px] text-[#C9D3DE]">{n}</p>)}
       </div>
       <div class="flex flex-col items-start">
-        <h2 class={head}>Visit</h2>
-        <a href={mapUrl} target="_blank" rel="noopener" class={link}>{site.street}, {site.suburb}<br />{site.city}, {site.country}</a>
+        <h2 class={head}>School day</h2>
         <p class="py-1.5">{site.hours}</p>
+        <dl class="w-full max-w-[250px]">{options.map((o) => <div class="flex justify-between gap-4 border-t border-[#4A4B62] py-2"><dt>{o.name}</dt><dd class="whitespace-nowrap">{o.time}</dd></div>)}</dl>
       </div>
       <div class="flex flex-col items-start">
-        <h2 class={head}>Contact</h2>
+        <h2 class={head}>Visit and contact</h2>
+        <a href={mapUrl} target="_blank" rel="noopener" class={link}>{site.street}, {site.suburb}<br />{site.city}, {site.country}</a>
         <a href={`tel:${site.phoneLink}`} class={link}>{site.phone}</a>
         <a href={whatsappUrl} target="_blank" rel="noopener" class={link}>WhatsApp</a>
         <a href={`mailto:${site.email}`} class={`${link} [overflow-wrap:anywhere]`}>{site.email}</a>
@@ -34,6 +45,6 @@ const link = 'py-1.5 hover:underline';
         {links.map(({ label, href }) => <a href={href} class={link}>{label}</a>)}
       </nav>
     </div>
-    <p class="mt-9 border-t border-[#4A4B62] pt-5 text-[15px] text-[#C9D3DE]">© {new Date().getFullYear()} {site.name}</p>
+    <p class="mt-9 border-t border-[#4A4B62] pt-5 text-[15px] text-[#C9D3DE]">© {new Date().getFullYear()} {site.name}. A non-profit organisation.</p>
   </div>
 </footer>

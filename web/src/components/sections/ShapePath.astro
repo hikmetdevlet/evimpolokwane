@@ -1,0 +1,96 @@
+---
+// Ekranda oynanan küçük oyun: her şekil bir yön söyler. r = sağ, d = aşağı, l = sol, u = yukarı, F = bitiş
+const boards = [['rduu', 'dlll', 'drdr', 'rurF'], ['rdrd', 'udud', 'dlud', 'rruF'], ['drrd', 'dudl', 'rurd', 'druF']];
+const shapes = {
+  r: { name: 'Red circle', way: 'right', bg: '#D2231A', d: 'M20 7a13 13 0 1 0 0 26a13 13 0 1 0 0-26Z', arrow: 'M4 12h16M14 6l6 6-6 6' },
+  d: { name: 'Blue square', way: 'down', bg: '#2F5FA8', d: 'M8 8h24v24H8Z', arrow: 'M12 4v16M6 14l6 6 6-6' },
+  l: { name: 'Yellow star', way: 'left', bg: '#F5B82E', d: 'M20 5l4.4 10 10.6.8-8 7.2 2.4 11L20 28.2 10.6 34 13 23l-8-7.2 10.6-.8Z', arrow: 'M20 12H4M10 6l-6 6 6 6' },
+  u: { name: 'Green heart', way: 'up', bg: '#087A59', d: 'M20 34C-2 20 4 2 20 12C36 2 42 20 20 34Z', arrow: 'M12 20V4M6 10l6-6 6 6' },
+};
+const keys = ['r', 'd', 'l', 'u'] as const;
+---
+<div id="shape-path" data-boards={JSON.stringify(boards)} class="two items-center">
+  <div class="flex flex-col items-start gap-5">
+    <h2 class="t-section">Try one together</h2>
+    <p class="t-body">Help the bee to reach the sunflower. Each shape tells her which way to fly. Start on the marked square, then tap the next one.</p>
+    <ul class="grid grid-cols-2 gap-x-8 gap-y-3">
+      {keys.map((k) => (
+        <li class="flex items-center gap-3 text-[17px] font-medium text-navy">
+          <span class="flex h-11 w-11 items-center justify-center rounded-lg" style={`background:${shapes[k].bg}`}><svg viewBox="0 0 40 40" width="26" height="26" aria-hidden="true"><path d={shapes[k].d} fill={k === 'l' ? '#202033' : '#fff'} /></svg></span>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={shapes[k].arrow} /></svg>
+          <span><span class="sr-only">{shapes[k].name} means </span>{shapes[k].way}</span>
+        </li>
+      ))}
+    </ul>
+    <p data-say aria-live="polite" class="min-h-[60px] text-lg font-bold text-navy">Where does the first shape send the bee?</p>
+    <div class="flex flex-wrap gap-3">
+      <button type="button" data-again class="min-h-11 rounded-full border-2 border-navy px-5 py-2 font-bold text-navy hover:bg-navy hover:text-white">Start again</button>
+      <button type="button" data-next hidden class="min-h-11 rounded-full border-2 border-green bg-green px-5 py-2 font-bold text-white hover:bg-green-dark">Next puzzle</button>
+    </div>
+  </div>
+  <div data-grid class="mx-auto grid w-full max-w-[460px] grid-cols-4 gap-2.5"></div>
+  {keys.map((k) => <template data-shape={k} data-name={shapes[k].name} data-bg={shapes[k].bg}><svg viewBox="0 0 40 40" class="w-[62%]" aria-hidden="true"><path d={shapes[k].d} fill={k === 'l' ? '#202033' : '#fff'} /></svg></template>)}
+  <template data-shape="F" data-name="Sunflower, the finish" data-bg="#E4F0F8"><svg viewBox="0 0 40 40" class="w-[84%]" aria-hidden="true"><path d="M20 22v16M20 33q-8-1-9-6 7 0 9 6Zm0 0q8-1 9-6-7 0-9 6Z" fill="#087A59" stroke="#087A59" stroke-width="2.4" /><circle cx="20" cy="13" r="9" fill="none" stroke="#F5B82E" stroke-width="6" stroke-dasharray="4.6 1" /><circle cx="20" cy="13" r="5.6" fill="#7A4A1E" /></svg></template>
+  <template data-bee><svg viewBox="-28 -36 60 56" class="absolute -right-2 -top-3 w-[52%] drop-shadow" aria-hidden="true"><ellipse cx="-6" cy="-18" rx="9" ry="14" fill="#fff" stroke="#202033" stroke-width="2" transform="rotate(-20 -6 -18)" /><ellipse cx="8" cy="-18" rx="9" ry="14" fill="#fff" stroke="#202033" stroke-width="2" transform="rotate(20 8 -18)" /><ellipse rx="24" ry="16" fill="#F5B82E" stroke="#fff" stroke-width="2" /><path d="M-6-15v30M6-15v30" stroke="#202033" stroke-width="6" /><circle cx="18" cy="-3" r="2.6" fill="#202033" /></svg></template>
+</div>
+
+<script>
+  const root = document.getElementById('shape-path');
+  if (root) {
+    const boards: string[][] = JSON.parse(root.dataset.boards!);
+    const grid = root.querySelector<HTMLElement>('[data-grid]')!;
+    const say = root.querySelector<HTMLElement>('[data-say]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const bee = root.querySelector<HTMLTemplateElement>('[data-bee]')!;
+    const steps: Record<string, [number, number]> = { r: [0, 1], d: [1, 0], l: [0, -1], u: [-1, 0] };
+    const ways: Record<string, string> = { r: 'right', d: 'down', l: 'left', u: 'up' };
+    let n = 0;
+    let at: [number, number] = [0, 0];
+
+    const tile = (r: number, c: number) => grid.children[r * 4 + c] as HTMLButtonElement;
+    const place = () => {
+      root.querySelector('[data-bee-here]')?.remove();
+      const b = bee.content.firstElementChild!.cloneNode(true) as Element;
+      b.setAttribute('data-bee-here', '');
+      const t = tile(...at);
+      t.append(b);
+      t.style.outline = '4px solid #202033';
+      t.style.outlineOffset = '1px';
+    };
+    const start = () => {
+      at = [0, 0];
+      next.hidden = true;
+      say.textContent = 'Where does the first shape send the bee?';
+      grid.replaceChildren(...boards[n].flatMap((row, r) => [...row].map((k, c) => {
+        const shape = root.querySelector<HTMLTemplateElement>(`template[data-shape="${k}"]`)!;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'relative flex aspect-square items-center justify-center rounded-xl';
+        b.style.background = shape.dataset.bg!;
+        b.setAttribute('aria-label', `Row ${r + 1}, column ${c + 1}: ${shape.dataset.name}`);
+        b.append(shape.content.cloneNode(true));
+        b.addEventListener('click', () => tap(r, c));
+        return b;
+      })));
+      place();
+    };
+    const tap = (r: number, c: number) => {
+      const here = boards[n][at[0]][at[1]];
+      if (here === 'F' || (r === at[0] && c === at[1])) return;
+      const [dr, dc] = steps[here];
+      if (r !== at[0] + dr || c !== at[1] + dc) {
+        say.textContent = `Look at the shape under the bee again. It means ${ways[here]}.`;
+        return;
+      }
+      at = [r, c];
+      place();
+      if (boards[n][r][c] === 'F') {
+        say.textContent = 'You did it! The bee has found her sunflower.';
+        next.hidden = false;
+      } else say.textContent = 'Yes! Which way now?';
+    };
+    root.querySelector('[data-again]')!.addEventListener('click', start);
+    next.addEventListener('click', () => { n = (n + 1) % boards.length; start(); });
+    start();
+  }
+</script>

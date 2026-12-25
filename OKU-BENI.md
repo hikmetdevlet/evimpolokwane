@@ -56,12 +56,21 @@ cover: ../../assets/blog/ogle-yemegi.jpg
 coverAlt: A plate with chicken, rice and vegetables
 ```
 
-Taslaklar yalnızca `npm run dev` ile kendi bilgisayarınızda görünür. **Blog** bağlantısı ilk yazı yayınlanınca menüye kendiliğinden eklenir.
+Taslaklar yalnızca `npm run dev` ile kendi bilgisayarınızda görünür. Yayınlanan yazılar **Parents' Corner** sayfasında kendiliğinden görünür.
+
+## Veliler için etkinlik eklemek
+
+Pages CMS'te **Activities for parents** bölümünde yeni kayıt açın: başlık, tema, yaş, PDF ve sayfanın bir resmi. **Draft** kapalıysa kaydedince Parents' Corner sayfasında görünür.
+
+Hazır 19 etkinlik `web/src/content/activities/`, PDF'leri `web/public/activities/` içindedir. `evim-activity-pack.pdf` bu 19 sayfanın tek dosyasıdır, yeni eklediğiniz etkinlikler ona kendiliğinden girmez.
+
+**This week at home** bölümü her pazartesi sıradaki üç etkinliğe geçer. Listesi `web/src/data/weekly.ts` içindedir.
 
 ## Neyi nerede değiştiririm?
 
 | Ne | Dosya (`web/` içinde) |
 |---|---|
+| NPO ve EMIS numarası | `src/data/site.ts` |
 | Telefon, adres, saatler, duyuru | `src/data/site.ts` |
 | Haftalık menü | `src/data/menu.ts` |
 | Yaş grupları, TÜZDER oyunları | `src/data/programmes.ts` |

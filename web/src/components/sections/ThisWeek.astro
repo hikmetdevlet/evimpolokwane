@@ -1,0 +1,59 @@
+---
+// Velilere haftalık öneri. "We did it" işaretleri yalnızca velinin kendi telefonunda saklanır.
+import { Image } from 'astro:assets';
+import { weeklyPlans } from '../../data/weekly';
+import { areaOf, type Activity } from '../../lib/activities';
+interface Props { activities: Activity[] }
+const { activities } = Astro.props;
+const plans = weeklyPlans.map((ids) => ids.flatMap((id) => activities.find((a) => a.id === id) ?? [])).filter((p) => p.length > 0);
+---
+<div id="this-week">
+  <div class="mb-9 flex max-w-[760px] flex-col gap-3.5">
+    <h2 class="t-section">This week at home</h2>
+    <p class="t-body">Dear parents, please choose at least one of these to do with your child this week. Ten quiet minutes together are enough. Your child is welcome to bring a finished page to school and show their teacher.</p>
+  </div>
+  {plans.map((plan, i) => (
+    <ul data-plan hidden={i > 0} class="grid gap-6 lg:grid-cols-3">
+      {plan.map((a) => (
+        <li class="flex flex-col gap-4 rounded-[24px] bg-white p-5">
+          <div class="flex items-center gap-4">
+            <span class:list={['flex h-[104px] w-[104px] shrink-0 items-start justify-center overflow-hidden rounded-2xl pt-3', areaOf(a).tint]} aria-hidden="true">{a.data.preview && <Image src={a.data.preview} alt="" widths={[120, 240]} sizes="100px" class="h-auto w-[78%] rounded-sm shadow" />}</span>
+            <div class="flex flex-col gap-1"><h3 class="text-[26px] leading-[1.1]"><a href={`/parents/${a.id}`} class="hover:underline hover:decoration-2 hover:underline-offset-4">{a.data.title}</a></h3><p class="text-[15px] text-muted">{a.data.time}</p></div>
+          </div>
+          <div class="mt-auto flex flex-wrap items-center justify-between gap-3">
+            <a href={a.data.pdf} download aria-label={`Download ${a.data.title} (PDF)`} class="inline-flex min-h-11 items-center font-bold text-green underline decoration-2 underline-offset-[5px]">Download PDF</a>
+            <label data-did hidden class="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full bg-paper px-4 font-bold text-navy has-checked:bg-green has-checked:text-white"><input type="checkbox" value={a.id} class="h-5 w-5 accent-green-dark" />We did it<span class="sr-only">: {a.data.title}</span></label>
+          </div>
+        </li>
+      ))}
+    </ul>
+  ))}
+</div>
+
+<script>
+  const root = document.getElementById('this-week');
+  if (root) {
+    const plans = [...root.querySelectorAll<HTMLElement>('[data-plan]')];
+    // 5 Ocak 1970 Pazartesi: her pazartesi sıradaki plana geçer
+    const now = new Date();
+    const week = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5 - 4) / 7);
+    plans.forEach((p, i) => (p.hidden = i !== week % plans.length));
+
+    const key = 'evim-week';
+    let saved: { week: number; done: string[] } = { week, done: [] };
+    try {
+      const old = JSON.parse(localStorage.getItem(key) ?? 'null');
+      if (old?.week === week && Array.isArray(old.done)) saved = old;
+    } catch {}
+    root.querySelectorAll<HTMLElement>('[data-did]').forEach((label) => {
+      const box = label.querySelector('input')!;
+      box.checked = saved.done.includes(box.value);
+      label.hidden = false;
+      box.addEventListener('change', () => {
+        saved.done = saved.done.filter((id) => id !== box.value);
+        if (box.checked) saved.done.push(box.value);
+        try { localStorage.setItem(key, JSON.stringify(saved)); } catch {}
+      });
+    });
+  }
+</script>

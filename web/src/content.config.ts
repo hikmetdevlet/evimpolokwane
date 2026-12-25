@@ -18,4 +18,21 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { blog };
+const activities = defineCollection({
+  loader: glob({ base: './src/content/activities', pattern: '*.md' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      summary: z.string(),
+      area: z.enum(['think', 'values', 'play', 'kitchen', 'garden', 'create']),
+      ageFrom: z.coerce.number().default(2),
+      ageTo: z.coerce.number().default(5),
+      time: z.preprocess(empty, z.string().optional()),
+      needs: z.preprocess(empty, z.string().optional()),
+      pdf: z.string(),
+      preview: z.preprocess(empty, image().optional()),
+      draft: z.preprocess(empty, z.boolean().default(false)),
+    }),
+});
+
+export const collections = { blog, activities };

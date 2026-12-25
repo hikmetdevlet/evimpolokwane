@@ -7,6 +7,7 @@ import DishSprite from '../components/art/DishSprite.astro';
 import DietitianBadge from '../components/ui/DietitianBadge.astro';
 import Dish from '../components/ui/Dish.astro';
 import Todo from '../components/ui/Todo.astro';
+import { site } from '../data/site';
 ---
 <BaseLayout
   title="Healthy School Meals & Weekly Menu"
@@ -26,16 +27,22 @@ import Todo from '../components/ui/Todo.astro';
       <ThreePoints items={[
         { title: 'Cooked at school', text: 'Our meals are prepared here every day, not brought in.', color: '#D2231A' },
         { title: 'Dietitian-approved', text: 'Our menus are approved by a dietitian, for the balanced nutrition growing children need.', color: '#087A59' },
+        { title: 'Child-sized portions', text: 'Meals are served in measured portions to suit young children.', color: '#38B8C0' },
         { title: 'Always something new', text: 'Fruit, vegetables, whole grains, lean meat, fish, beans and dairy, over a two-week rotation.', color: '#F5B82E' },
       ]} />
     </div>
   </section>
 
-  <section class="gutter band">
-    <div class="wrap two items-center">
-      <h2 class="t-section">Allergies and special diets</h2>
-      <div class="flex flex-col gap-4">
-        <p class="t-body">Our menu includes milk, eggs, wheat, fish and peanut butter. Please tell us about any allergy before your child’s first day.</p>
+  <section id="allergies" class="gutter band">
+    <div class="wrap two items-start">
+      <h2 class="t-section">Allergies and dietary needs</h2>
+      <div class="flex flex-col gap-5">
+        <p class="t-body">Every child should be able to eat safely at school. Parents are asked to inform the school in writing of any food allergy, intolerance or dietary requirement before their child’s first day, and whenever it changes.</p>
+        <div>
+          <h3 class="mb-3 font-sans text-lg font-bold">Common allergens on our menu</h3>
+          <ul class="flex flex-wrap gap-2.5">{['Milk', 'Eggs', 'Wheat and gluten', 'Fish', 'Peanuts', 'Sesame'].map((a) => <li class="rounded-full bg-blush px-4 py-1.5 text-[17px] font-medium text-navy">{a}</li>)}</ul>
+        </div>
+        <p class="t-body">For questions about ingredients, please contact the school at <a href={`tel:${site.phoneLink}`} class="whitespace-nowrap font-bold text-green underline underline-offset-4">{site.phone}</a>.</p>
         <Todo>Okulun alerji ve özel diyet uygulaması: src/pages/meals.astro</Todo>
       </div>
     </div>

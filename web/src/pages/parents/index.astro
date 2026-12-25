@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/sections/PageHeader.astro';
+import ActivityCard from '../../components/ui/ActivityCard.astro';
+import Button from '../../components/ui/Button.astro';
+import PostCard from '../../components/ui/PostCard.astro';
+import ThisWeek from '../../components/sections/ThisWeek.astro';
+import SheetFan from '../../components/ui/SheetFan.astro';
+import { areas, getActivities } from '../../lib/activities';
+import { getPosts } from '../../lib/blog';
+
+const activities = await getActivities();
+const posts = (await getPosts()).slice(0, 3);
+const used = areas.filter((a) => activities.some((x) => x.data.area === a.id));
+const pill = 'min-h-11 rounded-full border-2 border-rule bg-white px-[18px] py-2 text-[15px] font-bold text-navy transition-colors hover:border-navy aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white';
+const useful = [
+  { title: 'This week’s menu', text: 'See what your child is eating at school.', href: '/meals#menu', link: 'Open the menu' },
+  { title: 'Forms and documents', text: 'Application form, fee structure and Code of Conduct.', href: '/admissions#documents', link: 'See the documents' },
+  { title: 'Thinking skills', text: 'The books behind our puzzles, and one to play on your phone.', href: '/thinking-skills', link: 'Try a puzzle' },
+  { title: 'Values at home', text: 'What children learn in Values Education, and a small game to play together.', href: '/values-education', link: 'Look inside a lesson' },
+];
+---
+<BaseLayout
+  title="Parents’ Corner: Free Printable Activities"
+  description="Free printable activities for children aged 2 to 5 from Evim Preschool in Polokwane: puzzles, colouring, counting, tracing, kindness, recipes and garden ideas. No sign-up."
+>
+  <PageHeader title="Little activities for home." lead="Puzzles, colouring, cooking and kindness, for children aged 2 to 5. Choose a page, print it and enjoy it together. Everything is free, with no sign-up." bg="bg-mint">
+    <div slot="note"><Button href="#activities">Choose an activity</Button></div>
+    <SheetFan activities={activities} ids={['count-the-garden', 'my-kindness-week', 'which-way-now']} />
+  </PageHeader>
+
+  <section id="week" class="gutter band bg-butter"><div class="wrap"><ThisWeek activities={activities} /></div></section>
+
+  <section id="activities" class="gutter band">
+    <div class="wrap">
+      <div class="mb-9 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+        <div class="flex max-w-[640px] flex-col gap-3.5">
+          <h2 class="t-section">Choose an activity</h2>
+          <p class="t-body">Every page fits on A4 and can be printed in black and white.</p>
+        </div>
+        <Button href="/activities/evim-activity-pack.pdf" variant="line" download>Download the full pack (PDF)</Button>
+      </div>
+
+      <div id="activity-filters" hidden class="mb-10 flex flex-col gap-4">
+        <div role="group" aria-label="Theme" class="flex flex-wrap gap-2.5">
+          <button type="button" data-area="" aria-pressed="true" class={pill}>All themes</button>
+          {used.map((a) => <button type="button" data-area={a.id} aria-pressed="false" class={pill}>{a.label}</button>)}
+        </div>
+        <div role="group" aria-label="Your child’s age" class="flex flex-wrap gap-2.5">
+          <button type="button" data-age="" aria-pressed="true" class={pill}>All ages</button>
+          {[2, 3, 4, 5].map((n) => <button type="button" data-age={n} aria-pressed="false" class={pill}>{n} years</button>)}
+        </div>
+        <p id="activity-count" aria-live="polite" class="text-[17px] font-medium text-navy"></p>
+      </div>
+
+      <ul id="activity-list" class="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-x-8 gap-y-12">
+        {activities.map((activity) => <ActivityCard activity={activity} />)}
+      </ul>
+      <p id="activity-none" hidden class="t-body rounded-3xl bg-paper p-8">There is no activity for that choice yet. Try another theme or age.</p>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="gutter band bg-paper">
+      <div class="wrap">
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-5"><h2 class="t-section">Notes from home</h2><a href="/blog" class="more self-auto text-green">Read all posts</a></div>
+        <div class="grid grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-x-8 gap-y-12">{posts.map((post, i) => <PostCard post={post} index={i} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="gutter band bg-sky">
+    <div class="wrap">
+      <h2 class="t-section mb-9">Also useful for parents</h2>
+      <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-8">
+        {useful.map((u) => <li class="flex flex-col gap-2.5 border-t-2 border-navy pt-5"><h3 class="t-item">{u.title}</h3><p class="t-body">{u.text}</p><a href={u.href} class="more mt-auto text-green-dark">{u.link}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filters = document.getElementById('activity-filters');
+  if (filters) {
+    const cards = [...document.querySelectorAll<HTMLElement>('#activity-list > li')];
+    const count = document.getElementById('activity-count')!;
+    const none = document.getElementById('activity-none')!;
+    let area = '';
+    let age = 0;
+
+    const show = () => {
+      let shown = 0;
+      cards.forEach((c) => {
+        const ok = (!area || c.dataset.area === area) && (!age || (Number(c.dataset.from) <= age && age <= Number(c.dataset.to)));
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      count.textContent = shown === 1 ? '1 activity' : `${shown} activities`;
+      none.hidden = shown > 0;
+      filters.querySelectorAll<HTMLElement>('[data-area]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.area === area)));
+      filters.querySelectorAll<HTMLElement>('[data-age]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.age) === age)));
+    };
+    filters.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b) return;
+      if (b.dataset.area !== undefined) area = b.dataset.area;
+      if (b.dataset.age !== undefined) age = Number(b.dataset.age);
+      show();
+    });
+    filters.hidden = false;
+    show();
+  }
+</script>
