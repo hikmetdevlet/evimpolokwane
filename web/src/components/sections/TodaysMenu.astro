@@ -1,5 +1,6 @@
 ---
 import DishSprite from '../art/DishSprite.astro';
+import DietitianBadge from '../ui/DietitianBadge.astro';
 import Dish from '../ui/Dish.astro';
 import { dishFor, mealTimes, menu } from '../../data/menu';
 
@@ -13,7 +14,8 @@ const pill = 'min-h-11 rounded-full px-3 py-2 text-[15px] font-bold text-navy ar
     <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
       <div class="flex min-w-0 flex-[1_1_440px] flex-col gap-4 max-[480px]:basis-full">
         <h2 class="t-section">What’s cooking?</h2>
-        <p class="t-body max-w-[32em]">Everything is made in our own kitchen, on a menu approved by a dietitian. Pick a day.</p>
+        <DietitianBadge />
+        <p class="t-body max-w-[32em]">Everything is made in our own kitchen. Pick a day to see the menu.</p>
       </div>
       <div class="flex flex-wrap gap-3">
         <div role="group" aria-label="Menu week" class="flex rounded-full bg-white p-1">

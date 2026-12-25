@@ -1,5 +1,5 @@
 // Menüyü buradan değiştirin. Sıra: kahvaltı, kuşluk, öğle, ikindi.
-export const mealTimes = ['Breakfast', 'Morning snack', 'Lunch', 'Afternoon snack'] as const;
+export const mealTimes = ['Breakfast', 'Mid-morning snack', 'Lunch', 'Afternoon snack'] as const;
 
 export const menu = {
   weeks: [

@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import { bookSets, booksPerSet } from '../../data/books';
+
+const heights = [92, 84, 96, 88, 94, 82, 90, 86];
+const books = Array.from({ length: booksPerSet }, (_, i) => ({ n: i + 1, h: heights[i % heights.length], x: 8 + i * 35 }));
+---
+<section class="gutter band bg-butter">
+  <div class="wrap">
+    <div class="mb-[clamp(32px,4.5vw,56px)] flex max-w-[760px] flex-col gap-4">
+      <h2 class="t-section">A new set of books every year.</h2>
+      <p class="t-body">Values Education is our own programme, with books from our own publisher, Fazilet Çocuk. Each age group has its own set of eight, so children build on what they learned the year before.</p>
+    </div>
+    <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-8 gap-y-10">
+      {bookSets.map((set) => (
+        <li class="flex flex-col gap-4">
+          <div class="flex flex-1 items-end justify-center pb-3">
+            <Image src={set.cover} alt={set.alt} widths={[280, 420]} sizes="260px" class="h-auto w-[min(260px,78%)] rounded-r-xl rounded-l-[4px] shadow-[0_14px_30px_rgb(32_32_51/.28)]" />
+          </div>
+          <svg viewBox="0 0 296 112" role="img" aria-label={`A shelf with books 1 to ${booksPerSet}`} class="block h-auto w-full">
+            {books.map((b) => (
+              <g>
+                <rect x={b.x} y={102 - b.h} width="31" height={b.h} rx="3" fill={set.color} />
+                <rect x={b.x} y={102 - b.h + 9} width="31" height="4" fill="#fff" opacity=".55" />
+                <text x={b.x + 15.5} y="80" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="21" fill="#fff">{b.n}</text>
+              </g>
+            ))}
+            <rect x="0" y="102" width="296" height="8" rx="3" fill="#B98345" />
+          </svg>
+          <div>
+            <h3 class="text-[29px] leading-[1.12]">{set.grade}</h3>
+            <p class="t-small">{set.age}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

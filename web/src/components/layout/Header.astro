@@ -1,12 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../../assets/evim-logo.png';
-import { nav, site } from '../../data/site';
+import { blogLink, nav, site } from '../../data/site';
 import { getPosts } from '../../lib/blog';
 
 // Blog bağlantısı ilk yazı yayınlanınca menüye kendiliğinden eklenir.
 const hasPosts = (await getPosts()).length > 0;
-const links = hasPosts ? [...nav, { label: 'Blog', href: '/blog' }] : nav;
+const links = hasPosts ? [...nav, blogLink] : nav;
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
@@ -14,7 +14,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
 <div class="gutter bg-navy text-[15px] text-white">
   <div class="wrap flex items-center justify-between gap-6 py-2">
     {site.announcement ? (
-      <p class="flex items-center gap-2.5"><span aria-hidden="true" class="size-[9px] shrink-0 rounded-full bg-sun"></span>{site.announcement}</p>
+      <a href="/admissions" class="group -my-2 flex min-h-11 items-center gap-2.5"><span aria-hidden="true" class="size-[9px] shrink-0 rounded-full bg-sun"></span><span>{site.announcement}<span class="ml-2 whitespace-nowrap font-bold text-sun underline underline-offset-4 group-hover:decoration-2">Apply here</span></span></a>
     ) : <span></span>}
     <p class="hidden gap-6 md:flex">
       <a href={`tel:${site.phoneLink}`} class="hover:underline">{site.phone}</a>
@@ -26,7 +26,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
   <div class="wrap flex items-center justify-between gap-5 py-2.5">
     <a href="/" class="block shrink-0"><Image src={logo} alt={`${site.shortName}, ${site.tagline}`} height={136} loading="eager" class="block h-[68px] w-auto" /></a>
 
-    <nav aria-label="Main" class="hidden gap-x-[clamp(14px,2vw,28px)] lg:flex">
+    <nav aria-label="Main" class="hidden gap-x-[clamp(14px,1.7vw,26px)] min-[1120px]:flex">
       {links.map(({ label, href }) => (
         <a href={href} aria-current={isCurrent(href) ? 'page' : undefined} class="whitespace-nowrap border-b-[3px] border-transparent py-2.5 text-base font-medium text-navy hover:border-rule aria-[current=page]:border-red">{label}</a>
       ))}
@@ -34,12 +34,12 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
 
     <div class="flex items-center gap-2.5">
       <a href="/admissions" class="inline-flex min-h-12 items-center whitespace-nowrap rounded-full bg-green px-6 py-2.5 text-base font-bold text-white transition-colors hover:bg-green-dark">Enrol now</a>
-      <button type="button" id="menu-button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" class="inline-flex size-12 items-center justify-center rounded-full border-2 border-navy text-navy lg:hidden">
+      <button type="button" id="menu-button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" class="inline-flex size-12 items-center justify-center rounded-full border-2 border-navy text-navy min-[1120px]:hidden">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </button>
     </div>
   </div>
-  <nav id="mobile-menu" aria-label="Menu" hidden class="wrap flex flex-col border-t border-line pb-5 pt-1 lg:hidden">
+  <nav id="mobile-menu" aria-label="Menu" hidden class="wrap flex flex-col border-t border-line pb-5 pt-1 min-[1120px]:hidden">
     {links.map(({ label, href }) => (
       <a href={href} aria-current={isCurrent(href) ? 'page' : undefined} class="border-b border-line py-3.5 text-xl font-medium text-navy aria-[current=page]:text-red">{label}</a>
     ))}

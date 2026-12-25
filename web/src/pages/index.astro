@@ -1,20 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HouseHero from '../components/sections/HouseHero.astro';
+import BookCovers from '../components/sections/BookCovers.astro';
 import ValuesList from '../components/sections/ValuesList.astro';
 import TodaysMenu from '../components/sections/TodaysMenu.astro';
 import GamesPanel from '../components/sections/GamesPanel.astro';
 import Extras from '../components/sections/Extras.astro';
 import Safety from '../components/sections/Safety.astro';
 import Levels from '../components/sections/Levels.astro';
-import Book from '../components/art/Book.astro';
 import { site } from '../data/site';
 
 const facts = [
-  { big: '2 to 5', text: 'years old, from Play Group to Grade RR' },
-  { big: '7:00', text: 'doors open, with half day, full day and aftercare' },
-  { big: '4 meals', text: 'cooked at school every day' },
-  { big: 'Nearly 10', text: 'years of early learning in Polokwane' },
+  { big: '2 to 5', text: 'years old, from Play Group to Grade RR. Grade R to Grade 12 continue at our sister school, on a separate campus.' },
+  { big: '7:00', text: 'doors open, with half day, full day and aftercare. We close at 17:00.' },
+  { big: '4 meals', text: 'cooked at school every day: breakfast, mid-morning snack, lunch and afternoon snack.' },
+  { big: 'Nearly 10', text: 'years of early learning in Polokwane.' },
 ];
 
 const home = new URL('/', Astro.site).href;
@@ -54,9 +54,9 @@ const jsonLd = {
     <div class="wrap flex flex-wrap gap-x-[clamp(40px,6vw,88px)] gap-y-10">
       <div class="flex min-w-0 flex-[1_1_300px] flex-col gap-5">
         <h2 class="t-section">Five words we live by, every day.</h2>
-        <p class="t-body">Values Education is our own curriculum, with its own lessons and its own book.</p>
+        <p class="t-body">Values Education is our own curriculum, with books from our own publisher. Children start it in Grade RRR.</p>
         <a href="/values-education" class="more text-green">Inside Values Education</a>
-        <div class="mt-2 hidden max-w-[300px] sm:block"><Book /></div>
+        <div class="mt-3"><BookCovers /></div>
       </div>
       <div class="min-w-0 flex-[2_1_520px] max-[600px]:basis-full"><ValuesList /></div>
     </div>
@@ -81,7 +81,7 @@ const jsonLd = {
     <div class="wrap">
       <div class="mb-11 flex max-w-[760px] flex-col gap-4">
         <h2 class="t-section">From first steps to Grade 12.</h2>
-        <p class="t-body">Children start with us at 2. When they leave Evim, our sister school can take them all the way through.</p>
+        <p class="t-body">Children start with us at 2. From Grade R, our sister school takes them all the way to Grade 12, on a separate campus.</p>
       </div>
       <Levels />
     </div>

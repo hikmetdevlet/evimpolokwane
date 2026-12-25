@@ -4,6 +4,7 @@ import PageHeader from '../components/sections/PageHeader.astro';
 import WeeklyMenu from '../components/sections/WeeklyMenu.astro';
 import ThreePoints from '../components/sections/ThreePoints.astro';
 import DishSprite from '../components/art/DishSprite.astro';
+import DietitianBadge from '../components/ui/DietitianBadge.astro';
 import Dish from '../components/ui/Dish.astro';
 import Todo from '../components/ui/Todo.astro';
 ---
@@ -12,7 +13,8 @@ import Todo from '../components/ui/Todo.astro';
   description="Breakfast, lunch and two snacks, cooked at Evim Preschool in Polokwane every day on a dietitian-approved menu. See the full two-week menu."
 >
   <DishSprite />
-  <PageHeader title="Healthy meals.<br>Happy little learners." lead="Breakfast, lunch and two healthy snacks, freshly prepared at school every day. Our dietitian-approved menu rotates over two weeks, so there is always variety." bg="bg-blush" ground="bg-red">
+  <PageHeader title="Healthy meals.<br>Happy little learners." lead="Breakfast, lunch and two healthy snacks, freshly prepared at school every day. The menu rotates over two weeks, so there is always variety." bg="bg-blush" ground="bg-red">
+    <DietitianBadge slot="note" />
     <div class="mx-auto grid max-w-[430px] grid-cols-2 gap-4 pb-9">{['porridge', 'fruit', 'fish', 'stew'].map((kind) => <Dish kind={kind} />)}</div>
   </PageHeader>
 

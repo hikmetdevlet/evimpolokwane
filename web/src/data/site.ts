@@ -16,19 +16,23 @@ export const site = {
   city: 'Polokwane',
   country: 'South Africa',
 
-  hours: 'Monday to Friday, 7:00 to 17:30',
+  hours: 'Monday to Friday, 7:00 to 17:00',
   opens: '07:00', // Google için, saat:dakika
-  closes: '17:30',
+  closes: '17:00',
 };
 
 export const whatsappUrl = `https://wa.me/${site.whatsapp}`;
 export const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.street} ${site.city}`)}`;
 
+// Menü adları. Yalnızca label'ı değiştirin, adresler (href) aynı kalsın.
 export const nav = [
   { label: 'Home', href: '/' },
+  { label: 'Our Story', href: '/about' },
   { label: 'Values Education', href: '/values-education' },
-  { label: 'Programmes', href: '/programmes' },
-  { label: 'Meals', href: '/meals' },
-  { label: 'Facilities', href: '/facilities' },
-  { label: 'About', href: '/about' },
+  { label: 'Learn & Play', href: '/programmes' },
+  { label: 'Our Kitchen', href: '/meals' },
+  { label: 'Our Spaces', href: '/facilities' },
 ];
+
+// Blogun menüdeki adı. İlk yazı yayınlanınca menüye kendiliğinden eklenir.
+export const blogLink = { label: 'Parents’ Corner', href: '/blog' };

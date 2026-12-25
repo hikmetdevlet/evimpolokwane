@@ -1,11 +1,11 @@
 ---
-import { mapUrl, nav, site, whatsappUrl } from '../../data/site';
+import { blogLink, mapUrl, nav, site, whatsappUrl } from '../../data/site';
 import { getPosts } from '../../lib/blog';
 
 const hasPosts = (await getPosts()).length > 0;
 const links = [
   ...nav.filter((n) => n.href !== '/'),
-  ...(hasPosts ? [{ label: 'Blog', href: '/blog' }] : []),
+  ...(hasPosts ? [blogLink] : []),
   { label: 'Admissions and downloads', href: '/admissions' },
 ];
 const head = 'mb-2 font-sans text-base font-bold text-[#B7DDE0]';

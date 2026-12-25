@@ -9,7 +9,7 @@ export const levels = [
   { name: 'Play Group', text: 'Where it begins', ages: '', color: '#F5B82E' },
   { name: 'Grade RRR', text: 'The middle years of preschool', ages: '', color: '#38B8C0' },
   { name: 'Grade RR', text: 'Ready for what comes next', ages: '', color: '#D2231A' },
-  { name: 'Our sister school', text: 'All the way to Grade 12', ages: '', color: '#087A59' },
+  { name: 'Our sister school', text: 'Grade R to Grade 12, on a separate campus', ages: '', color: '#087A59' },
 ];
 
 // Oynadığınız TÜZDER oyunları. Örn. { name: 'Oyunun adı', text: 'Neyi geliştirdiği' }. Boşken sitede görünmez.

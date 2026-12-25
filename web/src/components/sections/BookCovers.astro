@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import { bookSets } from '../../data/books';
+---
+<ul class="flex max-w-[340px] items-end gap-3.5">
+  {bookSets.map((set) => (
+    <li class="min-w-0 flex-1">
+      <Image src={set.cover} alt={set.alt} widths={[110, 220, 330]} sizes="110px" class="h-auto w-full rounded-l-[3px] rounded-r-lg shadow-[0_8px_18px_rgb(32_32_51/.24)]" />
+    </li>
+  ))}
+</ul>
