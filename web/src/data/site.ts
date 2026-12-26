@@ -21,7 +21,11 @@ export const site = {
   npoNumber: '', // örn. '123-456 NPO'
   emisNumber: '',
 
+  // POPIA: Bilgi Sorumlusu (Information Officer). Adı yazınca gizlilik sayfasında görünür.
+  informationOfficer: '',
+
   hours: 'Monday to Friday, 7:00 to 17:00',
+  visitTimes: ['9:00 to 11:00', '16:00 to 18:00'], // okul ziyareti için tercih edilen saatler
   opens: '07:00', // Google için, saat:dakika
   closes: '17:00',
 };

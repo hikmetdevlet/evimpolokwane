@@ -70,6 +70,11 @@ Hazır 19 etkinlik `web/src/content/activities/`, PDF'leri `web/public/activitie
 
 | Ne | Dosya (`web/` içinde) |
 |---|---|
+| Gizlilik ve kullanım şartları | `src/pages/privacy.astro`, `src/pages/terms.astro` |
+| Bilgi Sorumlusu (POPIA) | `src/data/site.ts` |
+| Güvenlik başlıkları | `vercel.json` |
+| Günlük program | `src/data/routine.ts` |
+| Güvenlik kuralları | `src/data/safety.ts` |
 | Ücretler | `src/data/fees.ts` ve `public/downloads/fee-structure.pdf`, ayrıca `faqs.ts` ve `programmes.ts` |
 | NPO ve EMIS numarası | `src/data/site.ts` |
 | Telefon, adres, saatler, duyuru | `src/data/site.ts` |
@@ -83,3 +88,7 @@ Hazır 19 etkinlik `web/src/content/activities/`, PDF'leri `web/public/activitie
 Fotoğraf ve PDF'leri bu adlarla koymanız yeterli, sayfada kendiliğinden çıkarlar.
 
 `npm run dev` ile bakarken kesik çizgili kutular görürsünüz. Bunlar eksik bilgi notlarıdır ve canlı sitede görünmez.
+
+## Güvenlik kuralı (vercel.json)
+
+Site yalnızca kendi dosyalarını çalıştırır. Dışarıdan bir araç (Google Analytics, sohbet penceresi, Facebook) eklenirse tarayıcı onu engeller. Böyle bir araç eklemeden önce ziyaretçiden onay istemek gerekir. Blogda video için adresi `https://www.youtube-nocookie.com/embed/...` biçiminde kullanın.

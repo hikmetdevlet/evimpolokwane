@@ -11,5 +11,7 @@ export default defineConfig({
     '/programs': '/programmes',
     '/downloads': '/admissions#documents',
   },
-  vite: { plugins: [tailwindcss()] },
+  vite: { plugins: [tailwindcss()],
+    // Kodlar sayfanın içine yazılmaz, ayrı dosya olur. vercel.json içindeki güvenlik kuralı (CSP) bunu ister.
+    build: { assetsInlineLimit: 0 } },
 });

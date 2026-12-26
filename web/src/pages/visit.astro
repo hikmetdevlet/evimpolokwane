@@ -3,31 +3,39 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import EnquiryForm from '../components/forms/EnquiryForm.astro';
 import SchoolPhoto from '../components/ui/SchoolPhoto.astro';
 import ThreePoints from '../components/sections/ThreePoints.astro';
-import Todo from '../components/ui/Todo.astro';
 import Button from '../components/ui/Button.astro';
 import { mapUrl, site } from '../data/site';
 const ask = ['Who will be my child’s teacher?', 'How do you help a new child to settle in?', 'Who may collect my child, and how do you check?', 'What happens if my child gets sick or hurt at school?', 'How will I know what my child is learning?', 'What does a normal day look like?'];
 ---
-<BaseLayout title="Book a School Visit" description="Visit Evim Preschool in Nirvana, Polokwane. Choose a day, see the classrooms and kitchen, meet the teachers and ask us anything." visitBand={false}>
+<BaseLayout title="Book a School Visit" description="Visit Evim Preschool in Nirvana, Polokwane. By appointment, 9:00 to 11:00 or 16:00 to 18:00. See the classrooms and kitchen and ask us anything." visitBand={false}>
   <section class="gutter bg-sky pb-[clamp(56px,7vw,88px)] pt-[clamp(40px,6vw,72px)]">
     <div class="wrap flex flex-col gap-[clamp(28px,4vw,48px)]">
       <div class="flex max-w-[900px] flex-col gap-5">
         <h1 class="t-page">Come and see the school.</h1>
-        <p class="t-lead max-w-[34em]">Tell us which day suits you. We will confirm a time with you.</p>
+        <p class="t-lead max-w-[34em]">A teacher or the principal will welcome you and show you around. Choose a day and a time, and we will confirm your appointment.</p>
       </div>
       <EnquiryForm visit />
     </div>
   </section>
 
   <section class="gutter band">
+    <div class="wrap two items-start">
+      <div class="flex flex-col gap-4"><h2 class="t-section">When to come</h2><p class="t-body">Visits are by appointment only, so that someone has time for you. If neither time works, ask us for another one.</p></div>
+      <dl class="border-b border-rule">
+        <div class="border-t border-rule py-5"><dt class="font-serif text-[29px] leading-tight text-navy">{site.visitTimes[0]}</dt><dd class="t-body mt-1.5">See a school morning, with breakfast, outdoor play and classroom time.</dd></div>
+        <div class="border-t border-rule py-5"><dt class="font-serif text-[29px] leading-tight text-navy">{site.visitTimes[1]}</dt><dd class="t-body mt-1.5">Easier after work, with a quieter school. Children go home by 17:00.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="gutter pb-[clamp(56px,7vw,104px)]">
     <div class="wrap">
       <h2 class="t-section mb-9">What you will see</h2>
-      <Todo>Ziyaret ne kadar sürüyor, hangi saatlerde, kim karşılıyor? Yazarsanız eklenir: src/pages/visit.astro</Todo>
       <ThreePoints items={[
         { title: 'The rooms', text: 'Walk through the classrooms and the indoor and outdoor play areas.', color: '#D2231A' },
-        { title: 'The people', text: 'Meet the teachers and see how they are with the children.', color: '#F5B82E' },
+        { title: 'The people', text: 'Meet a teacher or the principal, and ask anything you like.', color: '#F5B82E' },
         { title: 'The kitchen', text: 'See where the meals are cooked, and what is on the menu.', color: '#38B8C0' },
-        { title: 'The gate', text: 'See how children and visitors come in and go out.', color: '#087A59' },
+        { title: 'The gate', text: 'See how children are signed in and out at the gate.', color: '#087A59' },
       ]} />
     </div>
   </section>

@@ -35,6 +35,7 @@ import { mapUrl, site, whatsappUrl } from '../data/site';
         </dl>
       </div>
       <p class="t-small mt-6">You may also pay for the full year, as agreed with the Principal. Fees are reviewed each year, and parents are told about any change in writing.</p>
+      <p class="t-small mt-2">Not sure about a message asking for payment? Phone us on {site.phone} before you pay.</p>
     </div>
   </section>
 
@@ -46,7 +47,7 @@ import { mapUrl, site, whatsappUrl } from '../data/site';
       </div>
       <Steps items={[
         { title: 'Say hello', text: [`Message us on WhatsApp, send an email or phone ${site.phone.replaceAll(' ', '\u00a0')}.`] },
-        { title: 'Visit the school', text: ['Look around, meet the teachers and ask us anything.'] },
+        { title: 'Visit the school', text: ['Visits are by appointment. A teacher or the principal will show you around.'] },
         { title: 'Complete the admission form', text: ['Download it below, or ask us for a printed copy. Bring it with the documents on the list.'] },
         { title: 'Sign the Code of Conduct', text: ['We go through it together, so everyone knows what to expect.'] },
       ]} />
@@ -69,6 +70,7 @@ import { mapUrl, site, whatsappUrl } from '../data/site';
       <div class="mt-12 flex flex-col gap-5">
         <h3 class="t-item">Bring these with the completed form</h3>
         <ul class="grid gap-x-10 border-b border-[#9FC9B4] text-lg font-medium text-navy md:grid-cols-2">{bring.map((b) => <li class="border-t border-[#9FC9B4] py-3.5">{b}</li>)}</ul>
+        <p class="t-body">These papers hold private information, so it is safest to bring them to the school yourself. Please do not send identity documents or bank statements on WhatsApp.</p>
       </div>
     </div>
   </section>

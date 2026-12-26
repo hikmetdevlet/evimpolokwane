@@ -1,22 +1,62 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Todo from '../components/ui/Todo.astro';
 import { site } from '../data/site';
+// PAIA el kitabı: public/downloads/paia-manual.pdf eklenince bağlantısı kendiliğinden görünür.
+const paia = existsSync(join(process.cwd(), 'public/downloads/paia-manual.pdf'));
 ---
-<BaseLayout title="Privacy" description="How the Evim Preschool Polokwane website handles your information." visitBand={false}>
-  <section class="gutter band"><div class="wrap"><div class="prose max-w-[720px]">
-    <h1 class="t-page">Privacy</h1>
-    <p>This website is made to give information. It has no accounts, and it does not ask you to sign up.</p>
-    <h2>Our forms</h2>
-    <p>The visit and enquiry forms do not save or send anything by themselves. They write a message for you. Your information reaches the school only when you send that message on WhatsApp or by email. Those services have their own privacy rules.</p>
-    <h2>What stays on your device</h2>
-    <p>If you tick “We did it” in the Parents’ Corner, your own browser remembers it for that week. The school cannot see it. You can remove it by clearing your browser data.</p>
-    <h2>Hosting</h2>
-    <p>The company that hosts this website may keep basic technical records, such as the internet address of a visitor, to keep the service safe and working.</p>
-    <h2>Children</h2>
-    <p>We do not show photographs of children on this website. Please do not send us photographs or medical details of your child through a first enquiry.</p>
-    <h2>Admission form</h2>
-    <p>The admission form explains how the school stores and uses the information you give when your child joins.</p>
-    <h2>Questions</h2>
-    <p>To ask about your information, or to have it corrected or removed, write to <a href={`mailto:${site.email}`}>{site.email}</a> or phone {site.phone}.</p>
+<BaseLayout title="Privacy Notice" description="How Evim Preschool Polokwane uses and protects personal information under POPIA, and the rights of parents and children." visitBand={false}>
+  <section class="gutter band"><div class="wrap"><div class="prose max-w-[760px]">
+    <h1 class="t-page">Privacy notice</h1>
+    <p>Last updated: 25 December 2026</p>
+    <p>We look after your family’s information with the same care as your child. This notice explains what we collect and why, in line with the Protection of Personal Information Act 4 of 2013 (POPIA).</p>
+
+    <h2>In short</h2>
+    <ul>
+      <li>This website has no accounts and no tracking cookies.</li>
+      <li>Our forms do not store anything. They write a message, and you decide whether to send it.</li>
+      <li>We do not show photographs of children on this website.</li>
+    </ul>
+
+    <h2>Who is responsible</h2>
+    <p>{site.name}, {site.street}, {site.suburb}, {site.city}, {site.country}.<br />Phone: {site.phone}<br />Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    {site.informationOfficer ? <p>Our Information Officer is {site.informationOfficer}.</p> : <p>For any privacy question, please ask for our Information Officer.</p>}
+    <Todo>Bilgi Sorumlusunun adı: src/data/site.ts → informationOfficer. Önce Information Regulator'a kaydedilmeli.</Todo>
+
+    <h2>When you contact us</h2>
+    <p>The forms on this website ask for your name, your child’s age and what you would like to know. We use this only to answer you and to arrange a visit. The information comes from you.</p>
+    <p>Sharing it is your choice. No law requires it at this stage. If you leave something out, we may need to ask you before we can help.</p>
+    <p>Because a child’s age is information about a child, we ask you to confirm that you are the parent or guardian and that you agree. You may withdraw your agreement at any time by writing to us.</p>
+    <p>Please do not send medical details, identity documents or photographs of your child in a first message.</p>
+
+    <h2>When your child joins</h2>
+    <p>The admission form asks for information about the child, the parents or caregivers, emergency contacts and the child’s health. We need it to care for your child safely and to run the school. Without the required information, we may not be able to complete the admission.</p>
+    <p>Health information and a child’s information need extra protection. We use them to care for your child and share them only as described here.</p>
+
+    <h2>Who may receive information</h2>
+    <ul>
+      <li>School staff who need it for their work.</li>
+      <li>Government departments, when the law requires it.</li>
+      <li>Medical services, in an emergency.</li>
+      <li>Service providers that carry our messages and host this website.</li>
+    </ul>
+    <p>WhatsApp, email and website hosting services may process information outside South Africa. They have their own privacy terms. If you prefer, phone us or visit the school instead.</p>
+
+    <h2>How long we keep it</h2>
+    <p>We keep an enquiry only for as long as we need it to help you. As the admission form explains, we keep the records of a child for up to three years after the child leaves, and then destroy them safely, unless the law requires us to keep them for longer.</p>
+
+    <h2>Cookies and your device</h2>
+    <p>This website does not use cookies for advertising or to follow visitors. If you tick “We did it” in the Parents’ Corner, your own browser remembers it for that week. We cannot see it, and you can remove it by clearing your browser data.</p>
+    <p>The company that hosts this website may keep technical records, such as an internet address, to keep the service safe and working. If we ever add visitor statistics or advertising tools that need your consent, we will ask you before they start.</p>
+
+    <h2>How we protect it</h2>
+    <p>This website uses a secure connection and collects as little as possible. If personal information is ever seen or taken by someone who should not have it, we will inform the Information Regulator and the people affected, as POPIA requires.</p>
+
+    <h2>Your rights</h2>
+    <p>You may ask us what information we hold about you or your child. You may ask us to correct or delete it, object to how we use it, or withdraw your consent. Write to <a href={`mailto:${site.email}`}>{site.email}</a>. We may need to check who you are first.</p>
+    {paia && <p><a href="/downloads/paia-manual.pdf">Read our PAIA manual (PDF)</a>, which explains how to ask for access to records.</p>}
+    <p>If we do not solve your concern, you may complain to the Information Regulator of South Africa: Woodmead North Office Park, 54 Maxwell Drive, Woodmead, Johannesburg, 2191. Phone: 010 023 5200. Website: <a href="https://inforegulator.org.za/" target="_blank" rel="noopener noreferrer">inforegulator.org.za</a>.</p>
   </div></div></section>
 </BaseLayout>

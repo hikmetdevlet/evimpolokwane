@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="Website Terms" description="Simple terms for using the Evim Preschool Polokwane website and its free activities." visitBand={false}>
+  <section class="gutter band"><div class="wrap"><div class="prose max-w-[760px]">
+    <h1 class="t-page">Website terms</h1>
+    <p>Last updated: 25 December 2026</p>
+    <h2>Information on this website</h2>
+    <p>We work to keep this website correct. Fees, hours, menus and programmes can change, so please confirm them with the school before you decide. Sending an enquiry or a visit request does not reserve a place for your child.</p>
+    <h2>Activities for home</h2>
+    <p>The activities are free for use at home and in the classroom. Please do not sell them. An adult should always be present, especially with scissors, food and small objects. Check every recipe for ingredients your child is allergic to.</p>
+    <h2>Health and emergencies</h2>
+    <p>This website does not give medical advice. If your child already attends the school and something is urgent, phone us on <a href={`tel:${site.phoneLink}`}>{site.phone}</a>. Do not use the website forms.</p>
+    <h2>Pictures, text and names</h2>
+    <p>The texts and drawings on this website belong to the school or are used with permission. Book covers and the names of publishers and organisations belong to their owners.</p>
+    <h2>Links to other websites</h2>
+    <p>Some links open websites that we do not control. Their own terms and privacy rules apply.</p>
+    <h2>Payments</h2>
+    <p>This website does not take payments. If you receive a message with new or changed bank details, phone the school on {site.phone} before you pay.</p>
+    <h2>Law</h2>
+    <p>The law of South Africa applies to this website. Nothing here takes away a right that the law gives you.</p>
+  </div></div></section>
+</BaseLayout>

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/sections/PageHeader.astro';
 import Levels from '../components/sections/Levels.astro';
+import DayRoutine from '../components/sections/DayRoutine.astro';
 import GamesPanel from '../components/sections/GamesPanel.astro';
 import Extras from '../components/sections/Extras.astro';
 import Classroom from '../components/art/Classroom.astro';
@@ -38,18 +39,20 @@ import { options } from '../data/programmes';
     </div>
   </section>
 
-  <section id="levels" class="gutter band bg-paper">
+  <DayRoutine />
+
+  <section id="levels" class="gutter band">
     <div class="wrap">
       <div class="mb-11 flex max-w-[760px] flex-col gap-3.5">
         <h2 class="t-section">Our levels</h2>
         <p class="t-body">Children join from age 2 and grow through three levels. Our sister school continues from Grade R to Grade 12, on a separate campus.</p>
       </div>
       <Levels />
-      <div class="mt-7 max-w-[560px]"><Todo>Günlük program (saat saat) ve grupların kesin yaşları gerekli.</Todo></div>
+      <div class="mt-7 max-w-[560px]"><Todo>Grupların kesin yaşları ve öğleden sonraki program gerekli.</Todo></div>
     </div>
   </section>
 
-  <section class="gutter band">
+  <section class="gutter pb-[clamp(56px,7vw,104px)]">
     <div class="wrap">
       <div id="games"><GamesPanel compact /></div>
       <h2 id="extras" class="t-section mb-7 mt-[clamp(44px,7vw,88px)]">Extra activities</h2>

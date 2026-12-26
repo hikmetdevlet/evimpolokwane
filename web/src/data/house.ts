@@ -7,5 +7,5 @@ export const rooms = [
   { id: 'hall', name: 'Front door', x: 398, y: 504, title: 'Half day, full day or aftercare', text: 'Doors open at 7:00. Stay until 12:30, stay until 17:00, or join us for aftercare.', href: '/programmes#day', link: 'Compare the options' },
   { id: 'play', name: 'Play area', x: 692, y: 430, title: 'Indoor and outdoor play', text: 'Room to explore, move, create and make friends.', href: '/facilities', link: 'See the spaces' },
   { id: 'garden', name: 'Garden', x: 40, y: 476, title: 'Growing things', text: 'Farming is one of our extra activities, with gastronomy and messy play.', href: '/programmes#extras', link: 'See the extra activities' },
-  { id: 'gate', name: 'Gate', x: 792, y: 452, title: 'Safe and secure', text: 'Cameras, and a secure entry and exit system at the gate.', href: '/facilities#safety', link: 'How we keep children safe' },
+  { id: 'gate', name: 'Gate', x: 792, y: 452, title: 'Safe and secure', text: 'A secure gate, cameras, and only people on your list may collect your child.', href: '/facilities#safety', link: 'How we keep children safe' },
 ];

@@ -1,0 +1,33 @@
+---
+import { routine } from '../../data/routine';
+const look = {
+  learn: { bg: 'bg-sky', label: 'Learning' },
+  play: { bg: 'bg-mint', label: 'Play' },
+  food: { bg: 'bg-butter', label: 'Food' },
+  care: { bg: 'bg-white', label: 'Toilet and handwashing' },
+  door: { bg: 'bg-white', label: '' },
+};
+const small = (k: string) => k === 'care' || k === 'door';
+---
+<section id="routine" class="gutter band bg-paper">
+  <div class="wrap grid items-start gap-x-[clamp(40px,6vw,88px)] gap-y-9 lg:grid-cols-[1fr_1.55fr]">
+    <div class="flex flex-col gap-5 lg:sticky lg:top-10">
+      <h2 class="t-section">A normal morning at Evim</h2>
+      <p class="t-body">Young children feel safe when they know what comes next. The morning moves between learning, play and food, with time to wash hands in between.</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2.5 text-[17px] text-navy">
+        {(['learn', 'play', 'food'] as const).map((k) => <li class="flex items-center gap-2.5"><span aria-hidden="true" class:list={['size-5 rounded-md border border-rule', look[k].bg]}></span>{look[k].label}</li>)}
+      </ul>
+    </div>
+    <ol class="flex flex-col gap-2">
+      {routine.map((r) => (
+        <li class:list={['grid grid-cols-[104px_1fr] gap-x-4 rounded-2xl px-[clamp(14px,2vw,24px)] sm:grid-cols-[150px_1fr]', look[r.kind].bg, small(r.kind) ? 'items-center border border-line py-2.5' : 'items-start py-[18px]']}>
+          <p class:list={['whitespace-nowrap font-bold text-navy', small(r.kind) ? 'text-base' : 'text-base sm:pt-1 sm:text-lg']}><time>{r.from}</time>{r.to && <>{' to '}<time>{r.to}</time></>}</p>
+          <div>
+            <h3 class={small(r.kind) ? 'font-sans text-[17px] font-medium' : 'text-[clamp(23px,2.1vw,28px)] leading-[1.15]'}>{r.name}</h3>
+            {r.text && <p class="mt-1 text-[17px] leading-normal">{r.text}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
